@@ -1,0 +1,2586 @@
+package com.example.interviews;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.lang.reflect.Array;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+@SpringBootApplication
+public class MainInterviewsApplication {
+
+    public static void main(String[] args) {
+//        System.out.println("1: " + longestSubStringLengthNonRepeatingChars("abba"));
+//        System.out.println("2: " + longestSubStringLengthNonRepeatingChars("abbac"));
+//        System.out.println("3: " + longestSubStringLengthNonRepeatingChars("abcba"));
+//        System.out.println("4: " + longestSubStringLengthNonRepeatingChars("abcba"));
+//        System.out.println("5: " + longestSubStringLengthNonRepeatingChars("abcbac"));
+//        System.out.println("6: " + longestSubStringLengthNonRepeatingChars("abbacccdabcddabc"));
+
+        //System.out.println("**********************************LONGEST PALINDROM*****************************");
+        //anitala v alatina
+        //qwewqanitalavalatinapppppppppp
+//        impairBiggestPalindromeProcessing("qwewqanitalavalatinapppppppppp");
+//        pairBiggestPalindromeProcessing("qwewqanitalavalatinapppppppppp");
+//        System.out.println("**********************************LONGEST SUBSTR NON REP CHARS*****************************");
+//        longestSubStringLengthNonRepeatingCharsBruteForce("wwwwpoiuyjhaaaaaaaaaa");
+//        anagramBruteForce("listtten", "silenttt");
+//        shortesSubstringContainingAllChars("abcaxdeftcsaxca","cax" );
+//        longestSubStrNoMorekCharsDistinct("eeacsbnnnnnbbbfpppqxzs", 2);
+//        longestSubstringWithNonRepeatingCharsSlidingWindow("zssapxyy");
+//        longestSubstrWithAtMostKDistinctCharsSlidingWindow("aaabbcab", 2);
+//        longestSubstringWithouRepeatingCharsPractice1("abba");
+//        longestSubstringWithAtMostKCharsDistinctPractice1("abcab", 2);
+//        longestRepeatingCharReplacementPractice1("BAAAB", 2);
+//        subarraySumEqualsK(new int[]{1, 2, 3}, 3); // 2:
+//        sgortestSubstringContainingAllCharsPractice1("dsoabcllcpsbamocsnabaabbcc", "abc");
+//        longestSubstringLengthNonRepeatingCharsWithMapPractice3("aavbsnmuwmmsstyyuioo");
+        //abcanbcbvac
+        //aghbfcccbalmbaac
+//        shortesSubstringContainingAllCharsPractice3("abcbabca", "abc");
+//        longestSubStrNoMorekCharsDistinctPractice4("abkcabca", "abc");
+        //longestSubstringWithNoRepeatedCharsPractice4("abbba");
+//        longestSubStringLengthNonRepeatingChars("abba");
+//        longestSubstringLengthNonRepeatingCharsANDLISTINGSTRINGSPractice1("aobgjbbbwwwwggowal");
+//        longestSubstringLengthNonRepeatingCharsANDLISTINGSTRINGSPractice2("aobgjbbbwwwwggowal");
+//        listAllSubStringsIncludingAllCharacters("aobgjbbbwwwwggowal");
+//        longestSubStrNoMorekCharsDistinctPractice1("aobgjbbbwwwwggowal", 5);
+//        shortestSubstringContainingAllCharsPractice2("adbcannbc", "abc");
+//        int[] nums = {10,9,2,5,3,7,101,18};
+//        lenghtOfLISNLogN(nums);
+//        int[] nums = {1,2,3,4,5,6,7,8,9,10};
+//          binarySearchOrdered(nums, 6);
+//
+//        int[] nums = {1,1,1,2,3,1,2,3,3};
+        //subarraySumEqualsKBruteForce(nums, 3);
+//        subarraySumEqualsKBruteForcePractice1(nums, 3);
+//        dfs("ABC", 0, "");
+
+//        anagramBruteForceReadinessImproved("listtten", "silenttt");
+        longestSubStrNoMorekCharsDistinctPractice1("aaaabbcdef", 3);
+        SpringApplication.run(MainInterviewsApplication.class, args);
+    }
+
+    //este lo entiendes mejor si le haces prueba de escritorio visual y pasando
+    //en ascii a=97 y b=98
+    public static int longestSubStringLengthNonRepeatingChars(String s) {
+
+        List<String> prospectStrings = new ArrayList<>();
+        int[] last = new int[128];//128 ascii chars
+        Arrays.fill(last, -1);
+
+        int left = 0, max = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+
+            char c = s.charAt(right);
+            if (last[c] >= left) {//?
+
+                left = last[c] + 1;
+            }
+            String prospectString = s.substring(left, right + 1);
+            prospectStrings.add(prospectString);
+
+            last[c] = right;
+            max = Math.max(max, right - left + 1);
+
+        }
+        System.out.println("Max size: " + max);
+        System.out.println("Answers: " + prospectStrings);
+        return max;
+
+//        Example with "abba": with longestSubStringLengthNonRepeatingChars
+//
+//        Step	right	char	last[char]	left	Action	    max
+//        0	    0	    'a'	    -1	        0	    no repeat	1
+//        1	    1	    'b'	    -1	        0	    no repeat	2                       max
+//        2	    2	    'b'	    1	        0	    repeat found → left = 1 + 1 = 2	    2
+//        3	    3	    'a'	    0	        2	    last['a']=0 < left=2 → ignore	    2 -> final result with abba
+
+    }
+
+    public static void longestSubStringLengthNonRepeatingCharsPractice1(String s) {
+
+
+        int[] last = new int[128];// this array is need so it contains the last apparition of the char c. It has 128 spaces
+        //so it can contain all 128 ascii chars, as string s could contain any ascii char.
+        //The last apparition is determined by the index=right value, which will ask for all the elements in the string
+        //if for example, a is repeated, in the if(last[c] >= left), last[c] will be greater than -1 (a is 97 in ascii)
+        //so the condition accomplishes and you took out that a with left = last[c] + 1, moving a space to the right the left index
+        //just as all the sliding window programming nature works. Otherwise, just last[c] = right; willl be executed, updating the both
+        //the last aparrition of the repeated or no repeated char. For example, if a appears in right=10, last['a'] = last[97] = 10
+        //so if an a appears again  last[c]=last[97]=10 >= left is gonna accomplish, and indicating an a is again inside the window so well have
+        //to take it out again with left = last[c] + 1;. If the character is repeated it guarantees last[c] >= left, beacuse if for example
+        // we get 5 >= 10 it means we saw a repeated character but its outside the window so no matters. So the 'last' array
+        //saves the indexes only for that if to test if (last[c] >= left).
+        //So each itearation right advances and if char is repeated left to, this changes the window size, so this indexes just represents
+        //the window size. at the end we calculate the max size with max = Math.max(max, right - left + 1);, using +1 due to we start from right=0.
+        Arrays.fill(last, -1);//we fill the array with -1 to show every ascii char has no repeated chars
+        int max = 0, left = 0;
+        for (int right = 0; right < s.length(); right++) {
+
+            //will this work for overlaps like abmbcbga?
+            char c = s.charAt(right);
+            if (last[c] >= left) {//last[c] will be -1 if the char is not repeated, so it will be -1 < left because least value left can hold is 0
+                //if it is repeated, it will be for example 10>=8 so it indicates a repeated char inside the window. last[c] represents the last apparition
+                //of character c, so if the condition last[c] >= left it means that the char c already appeared once inside the window, which is different
+                //from the actual char c (s[right]). So it is repeated, this is the reason because this comparison works for detecting
+                //repeated chars
+                left = last[c] + 1; //we move left to take the repeated char out of the window to its last apparition + 1 to exclude it.
+
+            }
+            last[c] = right;//we register the actual apparition of the repeated or no repeated char, so well have its last apparition available for later
+            max = Math.max(max, right - left + 1);//we calculate if the max size of the window increased
+        }
+        System.out.println("Max substr non repeating chars: " + max);
+
+    }
+
+    //PATRON DE VENTANA DESLIZANTE: 1.-Crear registro. 2.-Mover indices o posiciones. 3.-Comparar tamaño de la
+//    ventana
+    //Si no creas el registro no vas a saber hacia a donde mover el puntero left
+    //Memorization codifications for longest substring no repeating chars (last algorithm)
+    public static void longestSubstringLengthNonRepeatingCharsPractice2(String s) {
+
+        int[] asciiIndexHolder = new int[128];
+        int left = 0, max = 0;
+
+        Arrays.fill(asciiIndexHolder, -1);
+
+        for (int right = 0; right < s.length(); right++) {
+            char charToAnalize = s.charAt(right);
+
+            if (asciiIndexHolder[charToAnalize] >= left) {
+                left = asciiIndexHolder[charToAnalize] + 1;
+            }
+            asciiIndexHolder[charToAnalize] = right;
+
+            max = Math.max(max, right - left + 1);
+        }
+        System.out.println("Max lenght: " + max);
+
+    }
+
+    //********************************************************************************************+
+    //RACIONALIZACIONES IMPORTANTES
+
+    //3 criteras or parameters has to be met to string algorithms, depending on this the method is used
+    //1.-Ask for range: in this case: length/amount/exactly/no more/more than/containing all/repeating or not
+    //2.-Of what length: shortest/longest/exactly
+    //3.-Type: substring/subsequence
+
+    //La ventana deslizante funciona si es subcadena es contigua y requiere ir
+    // avanzando por la derecha y sacando por la izquierda. Un caso donde no funcionaría es: se avanza
+    // del centro a los lados
+    //(palíndromos), o son caracteres no continuos (subsecuencias), o se tienen que descartar cadenas
+    //enteras por la izquierda, porque podría descartarse un overlap sin querer y este sea una solución
+
+    //Puede que para las subsecuencias la fuerza bruta expansiva hacia los lados si funcione
+
+    //La ventana deslizante funciona porque avanza y descarta uno a uno, no hay overlaps saltados. NO funciona
+    //si te sacas subcadenas enteras por la izquierda por el overlap.
+    //Bruteforce con expansión hacia los lados puede ser util en el caso de avanzar a la izquierda u overlaping
+
+    //*********************************************************************************************
+
+    //Abstract:
+    //sliding window with lists as registers, taken out full substrs by left side
+    //(is valid since in this case the sliding window checks all cases so no
+    //overlaps wasted, because we need non repeating chars substrs
+    //RATE: 0/10
+    //TRUSTABLE: NO, OMMITS OVERLAPS
+    //No. Of lines: 8/10
+    //Readiness: 9/10
+    //efficacy: 0/10
+    //complexity of efficiency O(n)
+
+    public static void longestSubstringLengthNonRepeatingCharsWithMapPractice3(String s) {
+
+
+        int left = 0, max = 0;
+        List<Character> charRegister = new ArrayList<>();
+        List<String> prospects = new ArrayList<>();
+        for (int right = 0; right < s.length(); right++) {
+            char c = s.charAt(right);
+            if (!charRegister.contains(c)) {
+                charRegister.add(c);
+            } else {
+
+                String prospect = s.substring(left, right);
+                prospects.add(prospect);
+                charRegister.clear();
+                charRegister.add(c);//to avoid losing actual char
+                max = Math.max(max, right - left);
+                if (right == s.length() - 1)
+                    prospects.add(Character.toString(c));//to dont lose last char because of our for loop
+                //iteration nature the las char is ommited
+                left = right;//adjust window
+            }
+        }
+        List<String> solutions = new ArrayList<>();
+        for (String prospect : prospects) {
+            if (prospect.length() == max) {
+                solutions.add(prospect);
+            }
+        }
+        System.out.println("answers: " + solutions);
+        System.out.println("max size" + max);
+
+    }
+
+    //ALGORITMO INCORRECTO; PIERDES SUBSTRINGS A LA IZQUIERDA DE RIGHT, VENTANA DESLIZANTE NO SIRVE
+    //PARA LISTAR CADENAS SOLO PARA ENCONTRAR UNA QUE TENGA UN CRITERIO COMO LA MAS LARGA SIN CARACTERES
+    //REPETIDOS
+    //DESCARTAR
+    public static void longestSubstringLengthNonRepeatingCharsANDLISTINGSTRINGSPractice1(String s) {
+
+        //TIP***********+
+        //Recuerda que otra herramienta muy importante siempre ha sido poner ejemplos de salida, así
+        //adaptas el algoritmo
+        //a
+        //aa
+        //abba
+        //abbba
+        //abcann
+        //aobgjbbbwwwwggowal //a repeated is not valid, is subsequence and those probably needs dp or other method
+        //aaaa
+        //aaaaa
+        //avba
+        int left = 0, max = 0;
+        List<Character> register = new ArrayList<>();
+        List<String> prospectAnswers = new ArrayList<>();
+        for (int right = 0; right < s.length(); right++) {
+            char charToTest = s.charAt(right);
+
+            if (!register.contains(charToTest)) {
+                register.add(charToTest);
+                String prospectString = s.substring(left, right + 1);
+                prospectAnswers.add(prospectString);
+                max = Math.max(max, right - left + 1);
+            } else {
+                while (s.charAt(left) != charToTest) left++;
+                if (s.charAt(left + 1) == s.charAt(right)) {
+                    prospectAnswers.add(String.valueOf(charToTest));
+                    prospectAnswers.add(String.valueOf(charToTest));
+                    left++;
+                    register.clear();
+                } else {
+                    register.remove(Character.valueOf(charToTest));
+                    left++;
+                    right--;
+                }
+            }
+            if (right == s.length() - 1) {
+                prospectAnswers.add(String.valueOf(s.charAt(right)));
+            }
+        }
+    }
+
+    //*************CORRECT ANSWER longest substring non repeating characters and listing strings
+    //Qualifications
+    //Efficacy: 10/10
+    //efficiency: 10/10
+    //Complexity; O(n2) (cannot reduce it, listing all substrings is at least n2)
+    //Made by: IA
+    //Technique: Double for truncated by left (simulates sliding window no omitting overlaps)
+
+    //this will print all non-repeating chars substrings of all sizes, even the longest ones
+    //a more complete version is implemented in next algorithm
+    public static void longestSubstringLengthNonRepeatingCharsANDLISTINGSTRINGSPractice2(String s) {
+
+        for (int i = 0; i < s.length(); i++) {
+            Set<Character> seen = new HashSet<>();
+            for (int j = i; j < s.length(); j++) {
+
+                if (seen.contains(s.charAt(j))) break;
+
+                seen.add(s.charAt(j));
+                System.out.println(s.substring(i, j + 1));
+            }
+        }
+    }
+
+    //Absract: Same as before but with all functionalities, 9 code lines.
+    public static void longestSubstringNoRepeatingCharsOfficialMethod(String s) {
+
+        int max = 0;
+        for (int i = 0; i < s.length(); i++) {
+            Set<Character> seen = new HashSet<>();
+            for (int j = i; j < s.length(); j++) {
+                if (seen.contains(s.charAt(j))) break;
+                seen.add(s.charAt(j));
+                String actual = s.substring(i, j + 1);
+                System.out.println(actual);
+                if (actual.length() > max) max = actual.length();
+            }
+        }
+    }
+
+    //Abstract:
+    //List ALLL the possible substrings of  string. As substrings has continuous indexes,
+    //we list from the first second until the end, the from the second char until the end, and so.
+    //Qualifications:
+    //Efficacy: 10/10
+    //Efficiency: 10/10
+    //Understandability: 10/10
+    //Time Complexity: O(n2)
+    //Made by: Me
+    public static void listAllSubStringsIncludingAllCharacters(String s) {
+
+        for (int i = 0; i < s.length(); i++) {
+            for (int j = i; j < s.length(); j++) {
+                System.out.println(s.substring(i, j + 1));
+            }
+        }
+    }
+
+
+    //anagrams
+    //s = "listen", t = "silent" → true
+
+    //s = "rat", t = "car" → false
+
+    //Qualifications:
+    //Efficacy: ?/10
+    //Efficiency: ?/10
+    //Understandability: 6/10
+    //Trustable: NO
+    //Time Complexity: O(n2)
+    //Made by: IA
+    public static boolean anagram(String s, String t) {
+        if (s.length() != t.length()) return false;//you cannot compare "abbcd" and "abba", leghts distinct not anagrams
+        Map<Character, Integer> map = new HashMap<>();
+        //count characters in s
+        for (char c : s.toCharArray()) {
+            map.put(c, map.getOrDefault(c, 0) + 1);//Map.put adds just one netry for a + b but adds V for each appeearence because the +1
+        }
+
+        for (char c : t.toCharArray()) {
+
+            if (!map.containsKey(c)) {//esto asegura que el char de s si existe en t para procesarla en la siguiente linea
+                //si la letra no existe (porque el anagrama debe tener la mismas letras)
+                return false;//ai no lo contiene no es anagrama ademas sirve en la siguiente linea
+            }
+            map.put(c, map.getOrDefault(c, 0) - 1);//map.getOrDefault(c, 0) - 1 para que con un caracter en t que no exista en s no cause NullPointerException
+            //el for da vueltas la misma cantidad de letras que t tenga, aunque el mapa solo tenga a y b, por eso quita varias veces
+            //map.put(c, map.getOrDefault(c, 0) - 1); por ejemplo una c en abbaa y abbca, map.getOrDefault(c, 0) -1 regresa -1 y falla en la
+            //siguiente instruccion ya que c será -1, negativo entonces no es anagrama
+            if (map.get(c) < 0) {
+                return false;
+            }
+        }
+        //si ha dejado las letras en el mapa en 0 todas, por ejemplo abba y aabb dejará en el ultimo for {a=2} y b={2}, como la segunda
+        //cadena tiene 4 letras itera  cuantro veces. Como son las mismas se resta parejo en a y b del mapa, y quedan en 0 a y b, esa
+        //es la condición para que se cumpla un anagrama (al iterar 4 vees en el mapa con a=2 y b=2 se restan parejo por que map.getOrDefault(c, 0) - 1
+        //en el segundo bucle las encuentra parejo las 4 veces y los deja en 0
+        return true; //anagram ok;
+    }
+
+//    Problema: Revertir palabras en una oración
+//
+//    Ejemplo:
+//
+//    Input: "the sky is blue"
+//
+//    Output: "blue is sky the"
+//
+//    Reglas:
+//
+//    Solo se invierten las palabras, no los caracteres dentro de cada palabra.
+//
+//    Ignora espacios extra al principio o al final.
+//
+//    Mantén solo un espacio entre palabras.
+
+    public String reverseWordsInOration(String disorderedWords) {
+
+        String[] orderedWords = disorderedWords.trim().split("\\s+"); //regex to treat as many spaces as 1
+        StringBuilder reversedWords = new StringBuilder();
+        for (int index = orderedWords.length - 1; index >= 0; index--) {
+            reversedWords.append(orderedWords[index]);
+            if (index != 0) reversedWords.append(" ");//añadir espacios entre palabras excepto al final
+        }
+        return reversedWords.toString();
+
+    }
+
+    public static void impairBiggestPalindromeProcessing(String str) {
+
+        //a0 a1 a2 b3 b4 b5 b6 b7 b8 c9 c10 c11 c12 c13 c14 c15
+        //length = 16
+        int counter = 0, accumulator = 0;
+        StringBuilder palindromeLog = new StringBuilder();
+        for (int index = 1; index < str.length() - 1; index++) {
+            System.out.println("*********Actual index: " + index);
+            int right = index + 1, left = index - 1;
+            counter = 0;
+            while ((left >= 0 && right <= str.length() - 1) && (str.charAt(left) == str.charAt(right))) {
+                if (counter == 0) counter = counter + 1;//middle char
+                System.out.println("left char: " + str.charAt(left) + ". Center char: " + str.charAt(index) + ". Right char: " + str.charAt(right));
+                counter = counter + 2;
+                if (str.charAt(left) != str.charAt(right)) {
+                    break;
+                } else {
+                    if (left >= 0 && (right <= str.length() - 1)) {
+                        right = right + 1;
+                        left = left - 1;
+                    }
+                }
+
+            }
+            if (counter > 2) {
+                if (counter > accumulator) {
+                    accumulator = counter;
+                }
+                StringBuilder indexInfo = new StringBuilder();
+                indexInfo.append("{left}: " + left);
+                indexInfo.append("{right}: " + right);
+                int leftSubstringIndex = left + 1, rightSubstringIndex = right - 1;
+                String palindrome = str.substring(left + 1, right);
+                palindromeLog.append(palindrome + index + ", ");
+                System.out.println("Actual Palindrome: " + palindrome + ". Max accumulator Size: " + accumulator);
+                System.out.println("palindrome log: " + palindromeLog.toString());
+
+            }
+
+        }
+        System.out.println("++++++++++FINAL IMPAIR RESULTS");
+        String stringPalindromeLog = palindromeLog.toString();
+        System.out.println("stringPalindromeLog: " + stringPalindromeLog);
+        //be careful with split regex, is \\ not //
+        //\\d+ one or more digits, \\s+ zero or more digits
+        // , is literal comma
+        List<String> iterablePalindromeLog = Arrays.stream(stringPalindromeLog.split("\\d+,\\s*")).filter(s -> !s.isEmpty()).toList();
+        System.out.println("IterablePalindromeLog: " + iterablePalindromeLog.toString());
+        int palindromeAccumulator = 0, palindromeSize = 0;
+        String biggestPalindromeReadable = "";
+        for (String singlePalindrome : iterablePalindromeLog) {
+
+            palindromeSize = singlePalindrome.length();
+            if (palindromeSize > palindromeAccumulator) {
+                palindromeAccumulator = palindromeSize;
+                biggestPalindromeReadable = singlePalindrome;
+            }
+        }
+        System.out.println("biggest impair palindrome: " + biggestPalindromeReadable);
+        System.out.println("Size: " + palindromeAccumulator);
+
+
+    }
+
+    public static void pairBiggestPalindromeProcessing(String str) {
+
+        //PAIR PALINDROME PROCESSING
+        //**********************************************************
+
+        //bbanitalavalatinacacadddd
+        //aaaaaabbcdcdeeeeee
+        //aaabbbbbbccccccc
+        int counter = 0, accumulator = 0;
+        //palindromeLog.delete(0,palindromeLog.length());
+        System.out.println("------------------------------PAIR PALINDROME PROCESSING----------------------------");
+        StringBuilder pairPalindromeLog = new StringBuilder();
+        for (int index = 0; index < str.length() - 2; index++) {
+            System.out.println("*********Actual index: " + index);
+            int right = index + 1, left = index;
+            counter = 0;
+            while ((left >= 0 && right <= str.length() - 1) && (str.charAt(left) == str.charAt(right))) {
+                if (counter == 0) counter = counter + 2;//middle chars
+                System.out.println("left char: " + str.charAt(left) + ". Center char: " + str.charAt(index) + ". Right char: " + str.charAt(right));
+                counter = counter + 2;
+                if (str.charAt(left) != str.charAt(right)) {
+                    break;
+                } else {
+                    if (left >= 0 && (right <= str.length() - 1)) {
+                        right = right + 1;
+                        left = left - 1;
+                    }
+                }
+
+            }
+            if (counter > 2) {
+                if (counter > accumulator) {
+                    accumulator = counter;
+                }
+                StringBuilder indexInfo = new StringBuilder();
+                indexInfo.append("{left}: " + left);
+                indexInfo.append("{right}: " + right);
+                int leftSubstringIndex = left + 1, rightSubstringIndex = right - 1;
+                String palindrome = str.substring(left + 1, right);
+                pairPalindromeLog.append(palindrome + index + ", ");
+                System.out.println("Actual Palindrome: " + palindrome + ". Max accumulator Size: " + accumulator);
+                System.out.println("palindrome log: " + pairPalindromeLog.toString());
+
+            }
+
+        }
+        //In the end youll have to compare sizes of each palindrome in both palindromeLog and pairPalindromeLog
+        System.out.println("--------------FINAL PAIR RESULTS");
+        String stringPalindromeLog = pairPalindromeLog.toString();
+        System.out.println("stringPalindromeLog: " + stringPalindromeLog);
+        //be careful with split regex, is \\ not //
+        //\\d+ one or more digits, \\s+ zero or more digits
+        // , is literal comma
+        List<String> iterablePalindromeLog = Arrays.stream(stringPalindromeLog.split("\\d+,\\s*")).filter(s -> !s.isEmpty()).toList();
+        System.out.println("IterablePalindromeLog: " + iterablePalindromeLog.toString());
+        int palindromeAccumulator = 0, palindromeSize = 0;
+        String biggestPalindromeReadable = "";
+        for (String singlePalindrome : iterablePalindromeLog) {
+
+            palindromeSize = singlePalindrome.length();
+            if (palindromeSize > palindromeAccumulator) {
+                palindromeAccumulator = palindromeSize;
+                biggestPalindromeReadable = singlePalindrome;
+            }
+        }
+
+
+        System.out.println("biggest pair palindrome: " + biggestPalindromeReadable);
+        System.out.println("Size: " + palindromeAccumulator);
+
+    }
+
+    //Qualifications:
+    //Efficacy: ?/10
+    //Efficiency: ?/10
+    //Understandability: 3/10
+    //Time Complexity: O(n2)
+    //Made by: Me
+    public static void longestSubStringLengthNonRepeatingCharsBruteForce(String s) {
+
+
+        //wwwwpoiuyjhaaaaaaaaaa
+        int counter = 0, accumulator = 0;
+        String biggestNonRepeatingString = "";
+        for (int index = 0; index < s.length() - 1; index++) {
+            List<Character> charRegister = new ArrayList<>();
+            int left = index, right = index + 1;
+            boolean repeated = false;
+            counter = 0;
+            while (left >= 0 && right < s.length() - 1 && repeated != true) {
+
+                char leftChar = s.charAt(left), rightChar = s.charAt(right);
+                if (charRegister.contains(s.charAt(left)) || charRegister.contains(s.charAt(right))
+                        || (s.charAt(left) == s.charAt(right))) {
+
+                    if (counter > accumulator) {//why to do this? just discard with repeated = true and go for the next for cycle
+                        biggestNonRepeatingString = s.substring(left + 1, right);
+                        accumulator = counter;
+                    }
+                    repeated = true;
+                } else {
+
+                    charRegister.add(s.charAt(left));
+                    charRegister.add(s.charAt(right));
+                    counter = counter + 2;
+                    left--;
+                    right++;
+                }
+            }
+        }
+        System.out.println("Longest sub str non rep chars: " + biggestNonRepeatingString + ". Size: " + accumulator);
+
+    }
+
+    //Qualifications:
+    //Efficacy: 5/10
+    //Efficiency: 5/10
+    //Understandability: 2/10
+    //Trustable: NO
+    //Time Complexity: O(n2)
+    //Made by: Me
+    public static void anagramBruteForce(String str1, String str2) {
+
+        if (str2.length() != str2.length()) {
+            System.out.println("+++++++++++++++++++++++++NOT ANAGRAMS");
+            return;
+        }
+        //listtten   silenttt
+        int letterCounter = 0, letterCounter2 = 0;
+        Map<Character, Integer> str1Register = new HashMap<>();
+        Map<Character, Integer> str2Register = new HashMap<>();
+        for (int index = 0; index <= str1.length() - 1; index++) {
+            letterCounter = 0;
+            letterCounter2 = 0;
+            char letter = str1.charAt(index), letter2 = str2.charAt(index);
+            str1Register.put(letter, letterCounter);
+            str2Register.put(letter2, letterCounter2);
+            for (int index2 = 0; index2 <= str1.length() - 1; index2++) {
+                if (str2.charAt(index2) == letter) str1Register.put(letter, ++letterCounter);
+                if (str1.charAt(index2) == letter2) str2Register.put(letter2, ++letterCounter2);
+            }//listtten  silenttt
+        }
+        System.out.println(str1Register);
+        System.out.println(str2Register);
+        if (str1Register.equals(str2Register)) System.out.println("+++++++++++++++++++++++ANAGRAMS");
+        else System.out.println("NOT ANAGRAMS");
+    }
+
+    //*******CORRECT ANSWER FOR ANAGRAMS
+    //Abstract: El algoritmo previo estaba mal, tenía complejidad innecesaria (T(n)=O(n^2)), cuando
+    //fácilmente podría hacerse como este que es O(n). Solo debes de llenar un mapa para cada
+    //string y comparar ambos mapas al final. los mapas son iguales sii tienen las mismas llaves y
+    //mismos valores para cada llave
+
+    //Qualifications:
+    //Efficacy: 10/10
+    //Efficiency: 10/10
+    //T(n) = OMEGA(n), THETA(n), O(n)
+    //T(s) = O(n), two maps which size is dependent of n
+    //Understandability: 10/10
+    //Trustable: YES
+    //Made by: FULL ME
+
+    public static void anagramBruteForceReadinessImproved(String s1, String s2) {
+
+        if (s1.length() != s2.length()) {
+            System.out.println("Error: Different string sizes");
+            return;
+        }
+        Map<Character, Integer> s1Register = new HashMap<>();
+        Map<Character, Integer> s2Register = new HashMap<>();
+
+        for (int i = 0; i < s1.length(); i++) {
+
+            char c1 = s1.charAt(i);
+            char c2 = s2.charAt(i);
+
+            s1Register.put(c1, s1Register.getOrDefault(c1, 0) + 1);
+            s2Register.put(c2, s2Register.getOrDefault(c2, 0) + 1);
+        }
+
+        if (s1Register.equals(s2Register)) {
+            System.out.println("Anagrams.");
+        } else System.out.println("Not anagrams");
+
+    }
+
+
+    //SUBCADENA VS SUBSECUENCIA ************************************************************************
+
+    //REVISED RATIONALIZATION: YES
+
+    //LA SUBSECUENCIA SIEMPRE ES CONTINUA EN INDICES, EN ADOBECODEBANC, BANC ES SUBCADENA.
+    //SI PIDEN BUSCAR SUBCADENA QUE CONTENGA UN CONJUNTO DE CHARS, POR EJEMPLO ABC, BANC ES UNA SUBCADENA
+    //SOLUCIÓN, AUNQUE TENGO BASURA INTERMEDIA (LA N), LOS INDICES SON CONTINUOS Y ES LA CONDICIÓN DE SUBCADENA.
+    //LA SUBSECUENCIA EXIJE SALTARSE INDICES. ONC, POR EJEMPLO, SE SALTA INDICES. NO HAY CRITERIO DE BUSQUEDA
+    //AQUI. SIN EMBARGO, EN OTRO CASO, SI EL CRITERIO DE BUSQUEDA FUERA ONC, ENTONCES UNA SUBCADENA VALIDA
+    //SERÍA ODEBANC.
+
+    //EN RESUMEN, LA SUBCADENA SIEMPRE ES CONTINUA EN INDICES AUNQUE TENGA BASURA INTERMEDIA
+    //LA SUBSECUENCIA SE SALTA INDICES
+
+    //LA SOLUCIÓN ESTÁ EN SI LOS INDICES SON CONTINUOS O NO
+
+
+    // !!!!!!!! THIS ALGORITHM IS INCORRECT. HERE, THE STRING IN THE WINDOW IS COMPARING EXACT STRINGS
+    //HOWEVER, IF THE TARGET IS ABC AND YOU HAVE ADOBECODEBANC, ABC != BANC BUT BANC IS A SOLUTION AND WILL
+    //BE DISCARDED BECAUSE YOURE COMPARING ABC AGAINS BANC. YOU NEED HASHMAP FOR FRECUENCIES AND IGNORING
+    //INTERMEDIATE GARBAGE
+    public static void shortesSubstringContainingAllChars(String s1, String s2) {
+
+
+//    s = "ADOBECODEBANC"
+//    t = "ABC"
+
+    /*
+    1.-recorre letra por letra la primera cadena del centro a los lados
+    2.-dentro del while, siempre comprueba si la nueva subcasena tiene todps
+    los caracteres de s2, si si guardala en un list
+    3.-Devuelve la mas corta de ese list
+     */
+
+        //"abcaxdeftcsaxca","cax"
+        List<String> validStrings = new ArrayList<>();
+        for (int index = 0; index <= s1.length() - 1; index++) {
+
+            boolean stringFound = false, endsReached = false;
+            int left = index, right = index;
+            if (s1.length() == 1) return;
+            while (!stringFound && endsReached != true) {
+                String actualSubstr = s1.substring(left, right + 1);
+                if (containsAllChars(actualSubstr, s2)) {
+                    validStrings.add(actualSubstr);
+                    stringFound = true;
+                } else {
+                    left--;
+                    right++;
+                    if (left < 0 || right > s1.length() - 1) endsReached = true;
+                }
+            }
+
+        }
+        String answerProspect = s1;
+        for (String subStr : validStrings) {
+            if (subStr.length() < answerProspect.length()) answerProspect = subStr;
+        }
+        System.out.println("++++++++++++Answer: " + answerProspect);
+
+
+    }
+
+    public static boolean containsAllChars(String s1, String s2) {
+
+        for (char c : s2.toCharArray()) {
+            if (s1.indexOf(c) == -1) return false;
+        }
+        return true;
+    }
+
+    //THIS IS ALSO INCORRECT. AGAINS COMPARING DIRECT STRINGS
+    //BRUTE FORCE nuestra tecnica comun de expansion del centro a los lados, si embargo se puede hacer con
+    //ventana deslizante considerando todas las cadenas, lo haremos en el proximo ejemplo
+    public static void shortestSubstringContainingAllCharsPractice1(String s1, String s2) {
+
+        int left = 0, right = 0;
+        List<String> stringProspects = new ArrayList<>();
+        while (right < s1.length()) {
+
+            String s = s1.substring(left, right + 1);
+            if (stringContainsAllChars(s, s2)) {
+
+                stringProspects.add(s);
+                right++;
+                left = right;
+            } else {
+                right++;
+                left--;
+                if (left < 0) {
+                    left++;
+                }
+            }
+        }
+
+    }
+
+    //si una operacion es particularmente dificil modularizala al maximo
+    public static boolean stringContainsAllChars(String s1, String s2) {
+
+        if (s1 == null || s2 == null) return false;
+        for (char c : s2.toCharArray())
+            if (s1.indexOf(c) == -1) return false;
+        return true;
+    }
+
+
+    //************ CORRECT ANSWER
+    //Abstract: Descriptive in name, shortest substring in s1 containing al s2 chars
+    //Qualifications
+    //Efficacy: 10/10
+    //Eficiency: 10/10
+    //Complexity: O(k*n)
+    //Trustable: YES
+    //Made by: ME
+    //NOTAS: VICTORIA!!! El algoritmo fue hecho sin ayuda de IA, probado con total exito y ante toda la desven-
+    //taja que tengo contra la IA mi solucion fu mas legible, mas depurable, más robusta y funcional, mantenienedo
+    //basicamente la misma complejidad, O(kn), ya que ningun bucle interno se repite las n veces que el externo
+    //(REGLA DE LA REGLA U OPTIMIZACIÓN AMORTIZADA)
+    //Fue hecho en 1 hora exacta y el funcionamiento es nuevo!
+    //Tambien lista todas las posibles substrings validas sin ser O(n^2)
+
+    public static void shortestSubstringContainingAllCharsPractice2(String s1, String s2) {
+
+
+        int left = 0, min = s1.length();
+        List<String> propsectAnswers = new ArrayList<>();
+        Map<Character, Integer> s2Register = new HashMap<>();
+        Map<Character, Integer> testRegister = new HashMap<>();
+
+        for (char c : s2.toCharArray())
+            s2Register.put(c, s2Register.getOrDefault(c, 0) + 1);
+
+        for (int right = 0; right < s1.length(); right++) {
+
+            char actualChar = s1.charAt(right);
+            testRegister.put(actualChar, testRegister.getOrDefault(actualChar, 0) + 1);
+            int state = compareMaps(testRegister, s2Register);
+            switch (state) {//case 1: map1<map2. case 2: map2>map1. Case 3 map1==map2
+                case 1:
+                    continue;
+                case 2:
+                    testRegister.put(actualChar, testRegister.get(actualChar) - 1);
+                    left++;
+                    right--;
+                    break;
+                case 3:
+                    //delete left possible unwanted chars
+                    //while testRegister.charAt(left) != a | b | c
+                    //Because, for example, you could get a string like this NMABDC, you'll need to remove NM
+                    while (!s2Register.containsKey(s1.charAt(left))) left++;
+                    String prospectAnswer = s1.substring(left, right + 1);
+                    //String prospectAnswer = rawProspectAnswer.replaceFirst("^[^"+s2+"]+", "");
+                    min = Math.min(min, right - left + 1);
+
+                    propsectAnswers.add(prospectAnswer);
+                    testRegister.put(s1.charAt(left), testRegister.get(s1.charAt(left)) - 1);
+                    if (testRegister.get(s1.charAt(left)) == 0) testRegister.remove(s1.charAt(left));
+                    left++;
+                    //right--; //not need, incrementing left changes completely the string so we need the next
+                    //loop to verify if its correct
+                    break;
+                default:
+                    throw new IllegalStateException();
+
+            }
+
+        }
+        List<String> answers = new ArrayList<>();
+        for (String prototype : propsectAnswers)
+            if (prototype.length() == min)
+                answers.add(prototype);
+
+        System.out.println("Accomplishing strings: " + propsectAnswers);
+        System.out.println("Min: " + min);
+        System.out.println("Final Shortest Answers: " + answers);
+
+    }
+
+    public static int compareMaps(Map<Character, Integer> map1, Map<Character, Integer> map2) {
+
+        //case 1: map1<map2. case 2: map2>map1. Case 3 map1==map2
+        int state = 0;
+        for (var tuple : map2.entrySet()) {
+            //case 1;
+
+            if (!map1.containsKey(tuple.getKey()) || map1.get(tuple.getKey()) < tuple.getValue()) {
+                state = 1;
+                return state;
+            }
+            //case 2;
+            else if (map1.get(tuple.getKey()) > tuple.getValue()) {
+                state = 2;
+                return state;
+            }
+        }
+        state = 3;
+        return state;
+    }
+
+
+    //*********************** CLASS: IMPORTANT: SUBSTRING VS SUBSEQUENCE ********************************************
+    //Abstract: Remake 3, due that the two previous versions were wrong
+    //Giving string s=ADOBECODEBANC
+    //and string t=ABC
+    //IMPORTANT !
+    //A valid substring for s is "BANC", because letter indexes are continuous, thats the definition of
+    //substring.
+    //A valid subsequence for s is "ADOBEC" due that subsequence has jumps between the chars INDEXES. Thats the
+    //definition of subsequence. But this is also a substring, due that is in order.
+    //"CEDA" has no order, no order means no subsequence neither substring
+    //Formally, all substrings are subsequences but not all subsequences are substrings
+    //(BANC has order and its continous so its both, but ADOBEC has jumps so is subsequence but no substring).
+    //More easily, if it has jumps between INDEXES NO CONTENT it is a subsequence, if not substring.
+    //In set theory, substring set is a subset of subsequence set.
+
+
+    //Algorithm to compue all the substrings in s1 that has all the chars of s2
+    //It is made with maps, no sliding window.
+    //s2 can contain repeated characters, then get the min size and all strings that has that size
+    //it basically adds each char to a map, the when the map has all the s2 chars converts it to string
+    //and saves it to a list of answers, then the map is clear and continues saving until the end finding
+    //all the valid string to the right but losing all left chars when the map is cleared, so
+    //the lose overlap strings is a problem isn't still solved.
+
+    //**********************************************************************************************
+
+
+    //Qualifications:
+    //Efficacy: ?/10
+    //Efficiency: ?/10
+    //Understandability: 7/10
+    //Time Complexity: O(n2)
+    //Made by: Me
+    //Tested: NO
+    //Trustable: NO
+    public static void shortesSubstringContainingAllCharsPractice3(String s1, String s2) {
+
+        int min = 0;
+        //a map that saves each char of s2 and its frequency
+        Map<Character, Integer> s2CharFrequencyRegister = new HashMap<>();
+        //map to save with for each new char appeared by the right
+        Map<Character, Integer> rawStringRegister = new HashMap<>();
+        //prospects of answer strings
+        List<String> prospectToAnswerStrings = new ArrayList<>();
+
+        //fill the map of frequencies of s2
+        for (char c : s2.toCharArray())
+            s2CharFrequencyRegister.put(c, s2CharFrequencyRegister.getOrDefault(c, 0) + 1);
+
+        //start looping the s1 (main string)
+        for (int right = 0; right < s1.length(); right++) {
+            char actualChar = s1.charAt(right);
+            //fill the register with each appearence of each char
+            rawStringRegister.put(actualChar,
+                    rawStringRegister.getOrDefault(actualChar, 0) + 1);
+            //if that register already contains all the s2 needed frequencies
+            if (superMapContainsSubMap(rawStringRegister, s2CharFrequencyRegister)) {
+
+                //convert rawStringRegister to readable string so we can operate over it
+                StringBuilder readableStringBuilder = new StringBuilder();
+                rawStringRegister.forEach((c, n) -> readableStringBuilder
+                        .append(String.valueOf(c).repeat(n)));
+
+                String readableSimpleString = readableStringBuilder.toString();
+
+                //Trim left side with regex (powerful saves loops)
+
+
+                //***************** REGEX MINI CLASS *************************************************
+
+                //Ejemplo: s1="ADOBECODEBANC", s2="ODE", s3="ODEBANC"
+                //String trimmedString = readableSimpleString.replaceFirst( "^[^"+s2+"]+", "");
+                //quiere decir, reemplaza al principio ^ (indica al principio donde buscar)
+                //cualquiera de la cadena menos ^ODE
+                //+ conserva todos los demas
+                //
+
+                //Simbolos de regex
+                //^[], ^ está al inicio de los corchetes (conjunto de caracteres o clase), idica match al principio
+                //de la cadena, concatenado de lo que sigue
+                //A$ solo hace match si hay una A al final. $ es el ancla final, indica match al final de la cade
+                //HELLO
+                //^   $
+
+                //Símbolos:
+                //. cualquier char
+                //^ inicio de la cadena
+                //$ fin de la cadena
+                //* 0 o más
+                //+ 1 o más
+                //? 0 o 1
+                //{} repetición exacta/rango
+                //() Grupo/captura
+                //[] clase de chars
+                //` `
+                // \ escape
+                //\\d+ uno o mas digitos
+
+                //Símbolos especiales (TIENEN QUE SER DENTRO DE UNA CLASE), si los quieres usar como literales
+                //se les pone escape, ejemplo, para ] sería \]
+                //Solo tienen significado especial (no literal) dentro de una clase si
+                //^ cuando está al inicio
+                //- cuando está en medio
+                //] siempre
+                //\ siempre
+
+
+                //Dentro de [] NO se le necesita poner escape a:
+                //. * + ? {} () |
+                //si quieres usarlos como regex, van fuera de la clase []
+                //Porque son literales directamente
+
+                //Fuera de la clase [] casi TO.DO es especial
+
+                //que hay de .replace? y .replaceAll?
+                //->replaceFirst: reemplaza la primera coincidencia del patrón solamente
+                //Ejemplo: s1="ADOBEC", s2="OB", s1.replaceFirst("^[^"+s2+"]",""), r="OBEC".
+                //->replace:
+                //todas las coincidencias. Ejemplo s="a.b.c", s.replace(".", "") = "abc", porque toma . como literal
+                //->replaceAll: poderoso, simplemente reemplaza toda la cadena
+                //Ejemplo s="a.b.c", s.replaceAll(".", "") = ""
+
+                //trim left side until find a valid char so it can contain garbage
+                //left is not needed to cut as it will check any iteration of the for if the register
+                //already contains the needed string
+                String trimmedString = readableSimpleString.replaceFirst("^[^" + s2 + "]+", "");
+                //recalculate the new possible min
+                min = Math.min(min, trimmedString.length());
+                //clear the new string register so it can save new chars
+                rawStringRegister.clear();
+                //add the trimmed string to prospects
+                prospectToAnswerStrings.add(trimmedString);
+            }
+
+        }
+
+        //Print results, include min size and all string coincidences
+        int counter = 0;
+        List<String> finalAnswers = new ArrayList<>();
+        for (String prospectAnswer : prospectToAnswerStrings) {
+            counter = prospectAnswer.length();
+            if (counter == min)
+                finalAnswers.add(prospectAnswer);
+        }
+        System.out.println("Min length" + min);
+        System.out.println("Answers: " + finalAnswers);
+    }
+
+    public static boolean superMapContainsSubMap(Map<Character, Integer> superMap, Map<Character, Integer> subMap) {
+
+        //entry set devuelve un set con las tuplas del mapa, se guarda el map en var que es variable generica
+        //var infiere el tipo
+        for (var tuple : subMap.entrySet()) {
+            if (!superMap.containsKey(tuple.getKey()) ||
+                    !superMap.get(tuple.getKey()).equals(tuple.getValue()))
+                return false;
+        }
+        return true;
+    }
+
+    //CORRECTION OF PREVIOUS ALGORITHM *********************************
+    //Abstract:
+    //SLIDING WINDOW CORRECT OPERATION
+    //this version was made, appart from practicing, to correct the previous algorithm which had a
+    //misconception about the sliding window operation, we were cutting full chunks of characters of
+    // the string s1 string believing left pointer can do this after moving all of that chunk chracters
+    //to the right. In the case of sliding window applied to map frequencies,
+    // the practical action of this was clearing the actualCharRegister.
+    // But this is incorrect for a simple reason, if you delete full chunks of string by the left you lose
+    //imoortant characters at the left side that can complete overlap strings. Losing overlap strings
+    //is a serious problem, as you lose answer strings. to solve this, we need to understand the
+    //correct operation of sliding window method, which is removing only one left char at the time
+    //in the case of frequencies, this means to reduce the actualCharRegister in one char, the first
+    //that appears in the finalProspectString. This is the behaviour of this algorithm.
+
+    //IMPORTANT FINAL NOTES ****************
+    // we discover that the map has to exactly contain what is inside left and right pointers.
+    //To solve this kind of problems, (to see if a set has a subset even with other non important chars)
+    //you use, a for to naturally add to map register, a comparation function that returns 1 if maps
+    //are equal, 2 if map1<map2, 3 if map1>map2, the use a switch to operate depending upon the situation
+    //case 1: trim and add to answers list, case 2: continue; (to keep adding chars until theyre equals)
+    //case 3: remove the letter that left pointer has from mao, left++, right-- (right-- to avoid do a
+    //double jump and jump a char unwantedly
+
+    //Qualifications: ***********
+    //Eficacy: 100%
+    //Eficiency: O(n2) (Great!)
+    //Readiness and understandability: 95%
+
+    public static void longestSubStrContainingAllS2Chars(String s1, String s2) {
+
+        int max = 0;
+        int left = 0;
+        Map<Character, Integer> s2CharFrequencies = new HashMap<>();
+        Map<Character, Integer> actualCharFrequenciesRegister = new HashMap<>();
+        List<String> prospectStrings = new ArrayList<>();
+        for (char c : s2.toCharArray())
+            s2CharFrequencies.put(c, s2CharFrequencies.getOrDefault(c, 0) + 1);
+        String prospectAnswer = "";
+        for (int right = 0; right < s1.length(); right++) {
+
+            char actualChar = s1.charAt(right);
+            actualCharFrequenciesRegister.put(actualChar,
+                    actualCharFrequenciesRegister.getOrDefault(actualChar, 0) + 1);
+            int mapsState = compareFrequencyMaps(//1=map1=map2, 2=map1<map2, 3=map1>map3
+                    actualCharFrequenciesRegister, s2CharFrequencies);
+            switch (mapsState) {
+                case 1:
+                    prospectAnswer = s1.substring(left, right + 1);//must create the prospect string
+                    //cutting based on the pointers, not the map content due that map content has no order
+                    //if your prospect string is bca which has to contain abc, bca yes it contains abc
+                    //so if you proceed to recreate the valid string based on map, it has abc so your prospect
+                    //answer is going to be abc, not bca which is the real answer based on the original s1
+                    //and left && right pointers.
+                    max = Math.max(max, prospectAnswer.length());
+                    String trimmedAnswer = prospectAnswer.replaceFirst("^[^" + s2 + "]+", "");
+                    prospectStrings.add(trimmedAnswer);
+                    break;
+                case 2:
+                    continue;
+                case 3:
+                    String tmpString = s1.substring(left, right + 1);
+                    char charToRemove = tmpString.charAt(0);
+//                    actualCharFrequenciesRegister.put(charToRest, actualCharFrequenciesRegister.get(charToRest)-1);
+                    actualCharFrequenciesRegister.remove(charToRemove);
+                    left++;
+                    right--;
+
+                    //******** REMOVED CODE BUT LEFT FOR FUTURE REFERENCES AND HELP
+//                String readableSubString = "";
+//                String leftTrimmedSubString = "";
+//                StringBuilder readableRawValidSubString = new StringBuilder();
+//                actualCharFrequenciesRegister.forEach((key, value) ->
+//                        readableRawValidSubString.append(String.valueOf(key).repeat(value)));
+//                readableSubString = readableRawValidSubString.toString();
+//                leftTrimmedSubString = readableSubString.replaceFirst("^[^" + s2 + "]+", "");
+//                max = Math.max(max, prospectAnswer.length());
+//                prospectStrings.add(prospectAnswer);
+//                while(validSubString && right <= s1.length()-1){
+//                    right++;
+//                    actualCharFrequenciesRegister.put(s1.charAt(right),
+//                            actualCharFrequenciesRegister.getOrDefault(s1.charAt(right), 0)+1);
+//                    validSubString = testIfactualCharFrequenciesRegisterHasS2Frequencies(
+//                            actualCharFrequenciesRegister, s2CharFrequencies);
+//                    //if(!validSubString) right--;//not needed
+//                }
+//                right--;//for the next loop to avoid lose the evaluation of the actual char
+                    //because of right will increase in 1
+//                left++;//the substring not valid, move left to right in 1
+//                char charToRest = prospectAnswer.charAt(0);
+                    //Move left pointer to right, in this case are maps so rest 1 to the first character
+                    //of the final valid string
+//                actualCharFrequenciesRegister.put(charToRest, actualCharFrequenciesRegister.get(charToRest)-1);
+            }
+
+        }
+
+        List<String> finalStringAnswers = new ArrayList<>();
+        for (String answerHolder : prospectStrings) {
+            if (answerHolder.length() == max)
+                finalStringAnswers.add(answerHolder);
+        }
+        //Remove repeated
+        Map<String, Integer> repeatedAnswersRegister = new HashMap<>();
+        for (int index = 0; index < finalStringAnswers.size(); index++)
+            repeatedAnswersRegister.put(finalStringAnswers.get(index),
+                    repeatedAnswersRegister.getOrDefault(finalStringAnswers.get(index), 0) + 1);
+
+//        Error! you're removing all repeated ones, not even leaving one.
+//        for(var tuple : repeatedAnswersRegister.entrySet()){
+//            for(int counter=0;counter<tuple.getValue()-1;counter++)
+//                finalStringAnswers.remove(tuple.getKey());
+//        }
+
+        //Correction:
+        for (var tuple : repeatedAnswersRegister.entrySet()) {
+            for (int index = 0; index < tuple.getValue() - 1; index++) {
+
+                //You should at least leave one of the repeated ones
+                repeatedAnswersRegister.put(tuple.getKey(), tuple.getValue() - 1);
+            }
+        }
+
+        System.out.println("Max size: " + max);
+        System.out.println("Answers: " + repeatedAnswersRegister);
+
+    }
+
+    public static int compareFrequencyMaps(
+            Map<Character, Integer> actualRegister, Map<Character, Integer> s2Register) {
+
+        int state = -1;//1=map1=map2, 2=map1<map2, 3=map1>map3
+        boolean validSubString = false;
+        //case has not key (map1<map2)
+        for (var tuple : s2Register.entrySet()) {
+            if (!actualRegister.containsKey(tuple.getKey())) {
+                state = 2;
+                return state;
+            }
+        }
+        //has all keys but at least 1 value of map 1 is less that the same value for the same key in map 2
+        for (var tuple : s2Register.entrySet()) {
+            if (actualRegister.get(tuple.getKey()) < tuple.getValue()) {
+                state = 2;
+                return state;
+            }
+        }
+
+        //has all keys but at least 1 value of map 1 is bigger than the same value for the same key in map 2
+        for (var tuple : s2Register.entrySet()) {
+            if (actualRegister.get(tuple.getKey()) > tuple.getValue()) {
+                state = 3;
+                return state;
+            }
+        }
+
+        //map1==map2
+        state = 1;
+        return state;
+
+    }
+
+    //Abstract: search the longest substr with at most k chars different, NOT list all substrs
+    //Qualifications
+    //Efficacy: ?/10
+    //Efficiency: ?/10
+    //Complexity: O(n^2) (bad)
+    //Made by: Me
+    //Method to solve: Bruteforce
+    //Trustable: NO
+    //Limitations: Only gets longest substr with at most k chars different, cannot list all substrs
+    //because overlaps and before substrs are lost when we move left++;
+    public static void longestSubStrNoMorekCharsDistinct(String s, Integer k) {
+
+        //recorre
+        //mientras el numero de chars no supere k, recorta y añade
+        //regresa la más larga del registro
+
+        List<String> prospectStrings = new ArrayList<>();
+        for (int index = 0; index <= s.length() - 1; index++) {
+
+            //eeacsbnnnnnbbbfpppqxzs
+            int left = index, right = index, differentChars = 0;
+            boolean endsReached = false;
+            List<Character> charsRegister = new ArrayList<>();
+            char leftChar = 0, rightChar = 0;
+            boolean leftCharDifferentFlag = false, rightCharDifferentChar = false;
+            while (!endsReached && differentChars < k) {
+
+                leftChar = s.charAt(left);
+                rightChar = s.charAt(right);
+                if (!charsRegister.contains(s.charAt(left))) {
+
+                    charsRegister.add(s.charAt(left));
+                    differentChars++;
+//                if(differentChars == k) leftCharDifferentFlag = true;
+                }
+                if (!charsRegister.contains(s.charAt(right))) {
+
+                    charsRegister.add(s.charAt(right));
+                    differentChars++;
+//                if(differentChars == k) rightCharDifferentChar = true;
+                }
+                left--;
+                right++;
+                if (left < 0 || right > s.length() - 1) endsReached = true;
+
+            }
+            if (differentChars == k) {
+
+//            if(leftCharDifferentFlag){
+//                while(right<s.length()-1 && s.charAt(right+1) == rightChar){
+//                    right++;
+//                }
+//                right++;
+//            }
+//            if(rightCharDifferentChar){
+//                while(left>=0 && s.charAt(left-11) == leftChar) {
+//                    left--;
+//                }
+//            }
+                String prospect = s.substring(left + 1, right);
+                prospectStrings.add(prospect);
+            }
+
+        }
+        String answer = "";
+        int accumulator = 0;
+        for (String prospect : prospectStrings) {
+            if (prospect.length() > accumulator) {
+                answer = prospect;
+                accumulator = prospect.length();
+            }
+
+        }
+        System.out.println("++++++++++Result: " + answer);
+
+
+    }
+
+    //********************IMPORTANT: Search for a substring with a criteria: Sliding window
+    //List all substrings: Double bucle
+    //Frequency or lightweight operations: map
+    //List all subsecuencies: trees and O(2^n), or bitmask
+
+    //***************** CORRECT ANSWER (ALGORITMO DE LLAVES)
+    //Abstract: search the longest substr with at most k chars different, NOT list all substrs
+    //Qualifications
+    //Efficacy:10/10
+    //Efficiency: 10/10
+    //Complexity: O(n)
+    //Made by: Me
+    //Trustable: YES
+    //Method to solve: Sliding window
+    //Limitations: Only gets longest substr with at most k chars different, cannot list all substrs
+    //because overlaps and before substrs are lost when we move left++;
+    public static void longestSubStrNoMorekCharsDistinctPractice1(String s, Integer k) {
+
+        //We are gonna use a Map to because remove, size() y otras operaciones no requieren de bucle
+        //interno y reduce la complejidad de O(n) a O(1). Con el for externo de register.size la complejidad
+        //es O(n), si hubiesemos usado lista y hecho size, seria otro O(n) lo que nos incrementa a O(n2).
+        //List<Character> register = new ArrayList<>(); //No
+        if (k == 0 || s.isEmpty()) return;
+        int max = 0, left = 0;
+        Map<Character, Integer> register = new HashMap<>();
+        for (int right = 0; right < s.length(); right++) {
+
+            char c = s.charAt(right);
+            register.put(c, register.getOrDefault(c, 0) + 1);
+            if (register.size() > k) {
+
+                char l = s.charAt(left);
+                register.put(l, register.get(l) - 1);
+                if (register.get(l) == 0) {
+                    register.remove(l);
+                }
+                left++;
+
+            }
+            max = Math.max(max, right - left + 1);//El size del substr siempre en este caso se saca de los punteros
+            //no del mapa registro, el mapa puede contiene por ejemplo una sola b para todas las b's y los
+            //punteros si cuentan todas las b's
+            //El +1 es porque los indices son inclusivos.
+        }
+        System.out.println("Max substr size with no more k chars distinct: " + max);
+    }
+
+    //Practice 2 of the above algorithm, is correct also.
+    public static void longestSubStrNoMorekCharsDistinctPractice2(String s, Integer k) {
+
+        if (k == 0 || s.isEmpty()) return;
+        int max = 0;
+        int left = 0;
+        Map<Character, Integer> register = new HashMap<>();
+        for (int right = 0; right < s.length(); right++) {
+
+            char c = s.charAt(right);
+            register.put(c, register.getOrDefault(c, 0) + 1);
+            if (register.size() > k) {
+                char l = s.charAt(left);
+                register.put(l, register.get(l) - 1);
+                if (register.get(l) == 0) register.remove(l);
+                left++;//you move left++ before the Math.max, so no need of right--, because max is always updated
+                //so the next characterr taken from right is not repetitive
+            }
+            max = Math.max(max, right - left + 1);//No need of right--, due that we calculate max from the actual
+            //window not from the register map. And max will always contain the maximun window size
+            //that won't surpass k different chars. This is because if it surpasses k chars we move left++
+            //in the before step. Map is only to count the keys, even if it reflects the actual window content.
+        }
+        System.out.println("Max size: " + max);
+    }
+
+    //WRONG ALGORITHM
+    public static void longestSubstringWithNonRepeatingCharsSlidingWindow(String s) {
+        //abcabcbb
+        //zssapxyy
+        HashSet<Character> window = new HashSet<>();//saves the non repeating chars
+        int right = 0, left = 0;
+        int maxlen = 0;
+
+        while (right < s.length()) {
+            char c = s.charAt(right);
+            if (!window.contains(c)) {
+
+                window.add(s.charAt(right));//add the noj repeating chars, in some moment the window will increase max size and save the max size in maxlen
+                right++;
+                maxlen = Math.max(maxlen, window.size());
+            } else {
+
+                window.remove(s.charAt(left));//remove repeated chars. The window will decrease size. We dont care the string but the size so this is ok
+                left++;
+            }
+
+        }
+        System.out.println("size: " + window.size());
+    }
+
+    //CORRECT: seen algorithm, but previously programmed and more robust.
+    public static void longestSubstringWithNonRepeatingCharsSlidingWindowPractice2(String s) {
+
+        if (s.isEmpty()) return;
+        int max = 0;
+        for (int start = 0; start < s.length(); start++) {
+            Set<Character> seen = new HashSet<>();
+            for (int end = start; end < s.length(); end++) {
+                if (seen.contains(s.charAt(end))) {
+                    max = Math.max(max, start - end + 1);
+                    break;
+                }
+                seen.add(s.charAt(end));
+            }
+        }
+        System.out.println("Max non repeating substr size: " + max);
+    }
+
+    //NO QUALIFICATIONS; NO TRUSTABLE
+    public static void longestSubstringWithNoRepeatedCharsPractice4(String s1) {
+
+        int left = 0;
+        int max = 0;
+        List<Character> charsRegister = new ArrayList<>();
+        Map<Character, Integer> charsFrequencies = new HashMap<>();
+        List<String> prospectAnswers = new ArrayList<>();
+        for (int right = 0; right < s1.length(); right++) {
+
+            char actualChar = s1.charAt(right);
+            charsFrequencies.put(actualChar, charsFrequencies.getOrDefault(actualChar, 0) + 1);
+
+//            String prospectAnswer = s1.substring(left, right);
+//
+//            String valid = analyzeRepeatedCharsInSubstring
+
+            if (charsFrequencies.get(actualChar) > 1) {//repeated
+                String prospectAnswer = s1.substring(left, right);
+                prospectAnswers.add(prospectAnswer);
+                max = Math.max(max, right - left);
+                //charsFrequencies.remove(actualChar);//IMPORTANTE: se le debe de quitar el repetido
+                //que NO siempre coincide al que left apunta
+                //charsFrequencies.remove(prospectAnswer.charAt(0));
+                charsFrequencies.clear();
+                left = right - 1;
+                right -= 2;//right-2, el que quitaste por la derecha y el del jump del siguiente for
+
+            } else if (charsFrequencies.get(actualChar) == 1) {
+                String prospectAnswer = s1.substring(left, right + 1);
+                prospectAnswers.add(prospectAnswer);
+                max = Math.max(max, right - left + 1);
+                //charsFrequencies.clear();
+                left++;
+
+            }
+        }
+
+        AtomicBoolean repeated = new AtomicBoolean(false);
+        charsFrequencies.forEach((k, v) -> {
+            if (charsFrequencies.get(k) > 1) repeated.set(true);
+        });
+
+        if (!repeated.get()) {
+            String prospectAnswer = s1.substring(left, s1.length());
+            prospectAnswers.add(prospectAnswer);
+            max = Math.max(max, s1.length() - 1 - left);
+        }
+
+        System.out.println("Max size: " + max);
+        System.out.println("Answers: " + prospectAnswers);
+
+
+    }
+
+    //NO QUALIFICATIONS; NO TRUSTABLE
+    public static void longestSubstrWithAtMostKDistinctCharsSlidingWindow(String s, Integer k) {
+        if (s == null || s.length() == 0 || k == 0) return;
+        Map<Character, Integer> countMap = new HashMap<>();
+        int left = 0, maxLen = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+
+            char c = s.charAt(right);
+            countMap.put(c, countMap.getOrDefault(c, 0) + 1);
+
+            //si hay más de k caracteres distintos mover left, misma teoria del algoritmo anterior
+            while (countMap.size() > k) {
+
+                char leftChar = s.charAt(left);
+                countMap.put(leftChar, countMap.get(leftChar) - 1);
+                if (countMap.get(leftChar) == 0) {
+
+                    countMap.remove(leftChar);
+                }
+                left++;
+            }
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+        System.out.println("Maxlen k distinct chars: " + maxLen);
+    }
+
+    //NO TRUSTABLE
+    public static void longestSubstringWithouRepeatingCharsPractice1(String s) {
+
+        HashSet<Character> window = new HashSet<>();
+
+        int left = 0, right = 0;
+        int maxLen = 0;
+
+        while (right < s.length()) {
+
+            char c = s.charAt(right);
+            if (!window.contains(c)) {
+
+                window.add(c);
+                right++;
+                maxLen = Math.max(maxLen, window.size());
+            } else {
+
+                window.remove(s.charAt(left));
+                left++;
+
+            }
+        }
+        System.out.println("Max lenght without repeating chars: " + window.size());
+    }
+
+    //CORRECT, but a practice one
+    public static void longestSubstringWithAtMostKCharsDistinctPractice1(String s, Integer k) {
+
+
+        Map<Character, Integer> countMap = new HashMap<>();
+        int left = 0;
+        int maxLen = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+            char c = s.charAt(right);
+            countMap.put(c, countMap.getOrDefault(c, 0) + 1);
+
+            while (countMap.size() > k) {
+
+                char charToRemove = s.charAt(left);
+                countMap.put(charToRemove, countMap.get(c) - 1);
+                if (countMap.get(charToRemove) == 0) {
+
+                    countMap.remove(charToRemove);
+                }
+                left++;
+            }
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+
+
+    }
+
+    //WRONG, left=right implies skipping overlapsx
+    public static void shortesSubstringContainingAllCharsSlidingWindowPractice1(String s1, String s2) {
+        //initial conditions:
+        //Ordered? Non, All Continous? Non,  Repeated? Non,  Non Repeated and separated? yes
+
+
+        int left = 0;
+        int minleft = 0;
+        //abacxyccabbaa
+        //abc
+        List<String> prospectStrings = new ArrayList<>();
+        for (int right = 0; right <= s1.length(); right++) {
+
+            String prospectString = s1.substring(left, right);
+            if (stringAContainsAllCharsOfStringBOnce(prospectString, s2)) {
+
+                prospectStrings.add(prospectString);
+                left = right;
+            }
+        }
+        String answer = prospectStrings.get(0);
+        Integer minSize = answer.length();
+        for (String prospect : prospectStrings) {
+
+            if (prospect.length() < minSize) {
+
+                answer = prospect;
+                minSize = answer.length();
+            }
+        }
+
+    }
+
+    private static boolean stringAContainsAllCharsOfStringBOnce(String s1, String s2) {
+
+        Map<Character, Integer> countMap = new HashMap<>();
+        Map<Character, Integer> countMap2 = new HashMap<>();
+        for (int index = 0; index <= s1.length(); index++) {
+            countMap.put(s1.charAt(index), countMap.getOrDefault(s1.charAt(index), 0) + 1);
+        }
+        for (int index = 0; index <= s2.length(); index++) {
+            countMap2.put(s2.charAt(index), countMap2.getOrDefault(s2.charAt(index), 0) + 1);
+        }
+        for (int index2 = 0; index2 <= s2.length(); index2++) {
+            if (!countMap.containsKey(s2.charAt(index2))) return false;
+        }
+        for (int index3 = 0; index3 <= s1.length(); index3++) {
+            if (countMap.get(s1.charAt(index3)).equals(countMap2.get(s1.charAt(index3)))) return false;
+        }
+        return true;
+
+    }
+
+
+    public static void longestRepeatingCharReplacementPractice1(String s, Integer k) {
+
+        int maxCharFreq = 0;
+        int maxWindowSize = 0;
+        int left = 0;
+
+        Map<Character, Integer> countMap = new HashMap<>();
+        for (int right = 0; right < s.length(); right++) {
+
+            char c = s.charAt(right);
+            countMap.put(c, countMap.getOrDefault(c, 0) + 1);
+            maxCharFreq = Math.max(maxCharFreq, countMap.get(c));//max char freq to know which char to change
+
+            while ((right - left + 1) - maxCharFreq > k) {
+                char charToRemove = s.charAt(left);
+                countMap.put(charToRemove, countMap.get(charToRemove) - 1);
+                if (countMap.get(charToRemove) == 0) {
+
+                    countMap.remove(charToRemove);
+                    left++;//remove if not enough change spaces
+                }
+
+            }
+            maxWindowSize = Math.max(maxWindowSize, right - left + 1);
+        }
+        System.out.println("Max replacement window size: " + maxWindowSize);
+
+    }
+
+    //*********** CORRECT ANSWER
+    //Abstract: Este algorimo solo calcula la longitud de la ventana con la subcadena más larga que permite
+    //exactamente k cambios para que toda la subcadena se vuelva de una sola letra, NO las lista ni la registra
+    //Qualifications:
+    //Efficacy: 10/10
+    //Efficiency: 10/10
+    //Complexity: O(n)
+    //Trustability: ok
+    //made by: Me
+    //Tested: Still Yes
+
+
+    //*********************** >K ALGORITHM
+    public static void longestRepeatingCharReplacementPractice2(String s, Integer k) {
+
+        int max = 0, left = 0, maxFreq = 0, maxLen = 0;
+        Map<Character, Integer> testRegister = new HashMap<>();
+        for (int right = 0; right < s.length(); right++) {
+            char charToTest = s.charAt(right);
+            testRegister.put(charToTest, testRegister.getOrDefault(charToTest, 0) + 1);
+
+            maxFreq = Math.max(maxFreq, testRegister.get(charToTest));//always takes the max frequency no matter the char
+            int windowSize = right - left + 1;
+            int availableChanges = windowSize - maxFreq;
+            if (availableChanges > k) {
+                char leftChar = s.charAt(left);
+                testRegister.put(leftChar, testRegister.get(leftChar) - 1);
+                //y si el caracter tiene 0, eso no cuenta para el conteo de frecuencia por eso no se remueve
+                //el char si su valor es 0, solo se le resta 1 por mover left++
+                left++;
+            }
+            if (availableChanges == k)//solo si la ventana permite los k cambios calculamos la longitud
+                maxLen = Math.max(maxLen, right - left + 1);
+            //si availableChanges<k, seguimos avanzando hasta que sean igual a k
+        }
+
+    }
+
+
+    public static void subarraySumEqualsK(int[] nums, int k) {
+
+//    Contexto general
+//
+//    Queremos contar cuántos subarreglos (segmentos continuos del arreglo) tienen una suma igual a k.
+//
+//    Ejemplo:
+//    nums = [1, 2, 3], k = 3
+//    Los subarreglos que suman 3 son:
+//
+//[1, 2] (1+2=3)
+//
+//            [3]
+//
+//    Resultado → 2
+//
+// Idea de "prefix sum"
+//
+//    Un prefix sum es la suma de todos los elementos desde el inicio hasta cierta posición.
+//
+//    Si tenemos:
+//
+//    nums = [1, 2, 3, 4]
+//    prefixSum en cada punto:
+//    índice 0 → 1
+//    índice 1 → 1+2 = 3
+//    índice 2 → 1+2+3 = 6
+//    índice 3 → 1+2+3+4 = 10
+//
+//
+//    Entonces prefixSum[i] = suma de nums[0] hasta nums[i].
+//
+// ¿Cómo se usa esto?
+//
+//    Supongamos que estamos en el índice actual i, y la suma hasta aquí es currentSum.
+//
+//    Queremos saber:
+//
+//¿existe algún índice anterior j tal que la suma del subarreglo entre j+1 y i sea igual a k?
+//
+//    Matemáticamente:
+//
+//    sum(nums[j+1...i]) = k
+//
+//
+//    Pero también sabemos:
+//
+//    sum(nums[j+1...i]) = prefixSum[i] - prefixSum[j]
+//
+//
+//    Por lo tanto:
+//
+//    prefixSum[i] - prefixSum[j] = k
+//
+//
+//    Si despejamos:
+//
+//    prefixSum[j] = prefixSum[i] - k
+//
+//  Aquí entra la línea mágica:
+//    int target = currentSum - k;
+//
+//
+//  Esta línea está buscando si existe un prefix sum anterior igual a currentSum - k.
+//
+//            currentSum es la suma total hasta el índice actual.
+//
+//    Si en algún momento anterior ya habíamos obtenido una suma target = currentSum - k,
+//            eso significa que desde ese punto hasta el actual hay un subarreglo que suma k.
+//
+// Ejemplo real paso a paso
+//    nums = [1, 2, 3]
+//    k = 3
+//
+//    Iteración	num	currentSum	target = currentSum - k	HashMap (prefixSum → veces visto)	Subarrays encontrados
+//    inicio	—	0	—	{0:1}	0
+//    1	1	1	-2	{0:1, 1:1}	0
+//    2	2	3	0	{0:1, 1:1, 3:1}	+1 (porque 0 existe)
+//    3	3	6	3	{0:1, 1:1, 3:1, 6:1}	+1 (porque 3 existe)
+//
+//    Resultado final = 2 subarreglos
+//
+// En resumen
+//
+//    La línea:
+//
+//    int target = currentSum - k;
+//
+//
+//    significa literalmente:
+//
+//“Estoy buscando si hay algún punto anterior donde la suma acumulada haya sido currentSum - k, porque si lo hubo, el tramo entre ese punto y este suma exactamente k.”
+
+        HashMap<Integer, Integer> prefixSum = new HashMap<>();
+        prefixSum.put(0, 1);//there is 1 way to get a 0 sum, if the nums array is empty, this is a register of how
+        //many arrays gives you a sum (sum, amountOfArrays)
+
+        int currentSum = 0;
+        int count = 0;
+
+        for (int num : nums) {
+
+            currentSum += num;//for every size of prefix
+
+//            Entonces, prefixSum[i] - prefixSum[j] = k
+//            Es como decir área a menos área b = k
+//            la resta es necesaria por la naturaleza de la operación,
+//            ya que buscamos un área la cual si le restamos otra nos debe dar k (yo lo visualizo todo como una barra, la cual se decrementa
+//            dependiendo de la resta, el inicio y fin de las dos subareas son los intervalos de los arreglos)
+//            Despejamos prefix[j] por que es el intervalo incógnita, el que buscamos para que la ecuación tenga sentido, o sea, sea igual a k
+//            Y así buscamos todos los prefix[j] que hagan que la ecuación sea igual a k
+            //entonces como dijimos, buscamos todos los prefixSum[j] = k - prefixSum[i]
+            //prefixSum[j] = prefixSum[i] - k
+            int target = currentSum - k;
+            //si target es valido para que la ecuacion tenga sentido aparecera n veces validas, se incrementa count n veces
+            if (prefixSum.containsKey(target)) {
+
+                count += prefixSum.get(target);//si tiene el target actual aumentar count que es el numero de arreglos que suman k
+            }
+            //si target no hace valida la ecuacion solo se guarda una vez si es valido se increementa count
+            prefixSum.put(currentSum, prefixSum.getOrDefault(currentSum, 0) + 1);
+
+        }
+        System.out.println("Count: " + count);
+
+//        System.out.println(subarraySum(new int[]{1, 1, 1}, 2)); // 2
+//        System.out.println(subarraySum(new int[]{1, 2, 3}, 3)); // 2: [1,2] y [3]
+//        System.out.println(subarraySum(new int[]{3, 4, 7, 2, -3, 1, 4, 2}, 7)); // 4
+
+
+    }
+
+    //Abstract: same than before but with bruteforce/sliding window
+    //IMPORTANT RATIONALIZATION: THIS ALGORITHM IS NOT FUNCTIONAL WITH NEGATIVES
+    //AND YOU HAVE THE PROBLEM THAT YOURE MIXING SLIDING WINDOW+BRUTE FORCE.
+    //THAT MAKES YOU USE right--; WHICH BREAKS THE NATURAL PROGRESSION OF THE FOR LOOP
+    public static void subarraySumEqualsKBruteForce(int[] nums, int k) {
+
+        int left = 0;
+        int result = 0;
+        for (int right = 0; right < nums.length; right++) {
+
+            int actualSum = 0;
+            for (int i = left; i <= right; i++) {
+                actualSum += nums[i];
+            }
+            if (actualSum == k) {
+                left++;
+                result++;
+                right--;
+            } else if (actualSum > k) {
+                left++;
+                right--;
+            }
+            //else actualSum < k : continue
+        }
+        System.out.println("Arrays: " + result);
+    }
+
+    //******************* CORRECT ANSWER
+    //THIS ONLY USES BRUTEFORCE, NO SLIDING WINDOW TO AVOID ABNORMAL LOOP CONTROL LIKE RIGHT--
+    //THIS WORKS EVEN FOR NEGATIVES
+    //THIS METHOD IS ALSO FOR TRUNCATED BY LEFT, AS EVERY ARRAY IS CONTIGUOUS, EACH TIME YOU MOVE
+    //THE END POINTER, YOU WILL GET ONLY ONE SUBARRAY THAT MATCHES K, BUT AS YOU MOVE END TO
+    // THE RIGHT FOR EACH ELEMENT, YOU WILL ALWAYS GET ALL THE NUMBER OF VALID ARRAYS.
+
+    //COMPLEXITY: O(n^2)
+    //TRUSTABLE: YES
+    //QUALIFICATIONS: 10/10
+    //UNDERSTANDABILITY: 10/10
+    //ALGORITHM: DOUBLE FOR TRUNCATED BY LEFT AND ACCUMULATIVE
+    public static void subarraySumEqualsKBruteForcePractice1(int[] nums, int k) {
+
+        int result = 0;
+        for (int start = 0; start < nums.length; start++) {
+            int sum = 0;
+            for (int end = start; end < nums.length; end++) {
+                sum += nums[end];
+                if (sum == k) result++;
+            }
+        }
+        System.out.println("arrays: " + result);
+
+    }
+
+    //Longest Repeating Character Replacement
+
+    //Abstract:
+    //given a MAYUS string s, find the longest substring which can use at most k character changes (no matter if repeated or no)
+    //so you for the longest substring with the most characters repeated
+    //Example:
+    //s=AABAC, k=2, longestSubstr = AAAAA, maxLength=5
+    //s=AABA, k=1, longestSubstr=AAAA, maxLenght=4
+    public static void longestRepeatingCharacterReplacementPractice1(String s, Integer k) {
+
+        int[] counter = new int[26];//saves each mayus char frequency
+        int left = 0, maxCharFrequency = 0, maxSubstrLenght = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+            char c = s.charAt(right);
+            counter[c - 'A']++;//'A'-'A'=0++=1, 'B'-'A'= 68-87=1++=2 -> you create an index for each letter and increase it
+            //to count frequency of each char inside the window
+            maxCharFrequency = Math.max(maxCharFrequency, right - left + 1);//to use in the while condition
+
+            while ((right - left + 1) - maxCharFrequency > k) {//if the window size - the max appearing char (example A) is biggest than the allowed changes (k)
+                //in the next instructions take it out
+                //Example
+                //window actualwindowsubstr=AABAAB, size=6, maxCharFrequency=A=4, k=1
+                //your most evident available changes are the B's, as they're the least frecuency char in the window.
+                // This is the reason we need to calculate the maxCharFrequency, to make the distinction in the window of
+                // what are we gonna change. But the B's they're 2
+                //and you only have k=1, so youll have to take the left char of actualwindowsubstr (the substring inside the window),
+                // until A or B is reduced
+                //enough to form a valid window with at most k char changes, then you actaulize the maxSubstrLenght size with
+                //maxSubstrLenght = Math.max(maxSubstrLenght, right-left+1);
+                //remeber the substring inside the window is what is inside left and right in String s.
+
+                //the condition > k is accomplished, so you dont have enough changes so you fall inside this while and
+                //you'll need to reduce the window for the left until you get a valid substring
+                counter[c - 'A']--;//this step is necessary to reduce the frequency of the char inside the window because
+                // in the next step you will take it out of the
+                //window
+                left++;//take the char out by the left in string s
+
+            }
+            maxSubstrLenght = Math.max(maxSubstrLenght, right - left + 1);//actualize maxSubstrLenght
+        }
+
+    }
+
+
+    //***************** CORRECT ANSWER (BUT BRUTE FORCE)
+    //Qualifications
+    //Efficacy: 10/10
+    //Efficiency: 6/10
+    //Complexity: O(n^2) (two fors, in this case even if
+    // they don't restars always from n, is always O(n^2)) ((n(n-1)(n-2)(n-...))/2 = (n^2)/2)
+    //In change, for with while inside is amortized, beacuse right and left always advances to right
+    public static void sunarraySumEqualsKBRUTEFORCEPractice1(int[] nums, int k) {
+
+        //van a haber soluciones descartables pero simepre avanzas hasta adelante por lo que
+        //en algun punto contemplaras todas las que son == k
+        //por ejemplo, para nums=[1,2,3], k=3, contemplas:
+        //primer for externo:
+        // [1](1),[3](1+2)(count++),[6](1+2+3=6)
+        //segundo for externo
+        //[2](2), [5](2+3)
+        //tercer for externo
+        // [3](3)(count++)
+
+        int count = 0, sum = 0;
+        for (int i = 0; i < nums.length; i++) {
+            sum = 0;
+            for (int j = i; j < nums.length; j++) {
+                sum += nums[j];
+                if (sum == k) count++;
+            }
+        }
+
+
+    }
+
+    //Abstract: Revisar en youtube
+    public static void knapsack01(int[] wt, int[] val, int W) {
+
+
+        int n = wt.length;
+        int[][] dp = new int[n + 1][W + 1];
+
+        for (int i = 1; i <= n; i++) {
+
+            for (int w = 1; w <= W; w++) {
+
+
+                if (wt[i - 1] < w) {//cabe el peso del objeto i-1 en el peso actual w?
+
+                    //Opcion 1: tomarlo, implica que al valor actual le sumamos el valor del resto que cabe en el peso actual - el peso del
+                    // objeto actual o sea: actualVal + w-wt[i-1]
+                    int include = val[i - 1] + dp[i - 1][w - wt[i - 1]];
+
+                    //Opción 2, no tomarlo, es lo mismo que bajarlo o heredarlo de la fila de arriba
+                    int exclude = dp[i - 1][w];
+
+                    //optimizamos eligiendo el valor mayor
+                    //aquí si es i y no i-1, porque nos referimos a actualizar el item actual no a referenciar de algún modo el anterior
+                    dp[i][w] = Math.max(include, exclude);
+
+                } else {//no cabe, bajamos (heredamos del i -1 objeto, o sea del objeto de la fila de arriba)
+                    dp[w][i] = dp[i - 1][w];
+                }
+            }
+
+//            int[] wt  = {1, 3, 4, 5};
+//            int[] val = {1, 4, 5, 7};
+//            int W = 7;
+//
+//            System.out.println("Valor máximo = " + knapsack(wt, val, W));
+
+            System.out.println("Maximo valor posible para la mochila: " + dp[n][W]);
+
+
+        }
+
+
+    }
+
+    //Abstract: Calcula la longitud de la subsecuencia NO CONTINUA entre dos strings
+    public static void LongestCommonSubsequenceLenght(String A, String B) {
+
+        int m = A.length();
+        int n = B.length();
+
+        int[][] dp = new int[m + 1][n + 1];//the dp table needs m+1 and n+1 because its all the rows with empty string and columns with empy string
+
+        for (int i = 1; i <= m; i++) {
+
+            char a = A.charAt(i - 1);
+            for (int j = 1; j <= n; j++) {
+
+                char b = B.charAt(j - 1);
+
+                if (a == b) {
+
+                    dp[i][j] = dp[i - 1][j - 1] + 1;//si coinciden los chars, ponemos p[i-1][j-1]+1, el -1 es porque usas los valores anteiriores de la subsecuencia
+                    //para que no pierdas la subsecuencia, el +1, de eso se trata la DP de usar problemas resueltos anteriormente
+                    //Correccion:
+                    // Tomamos la mejor LCS de quitar ambos últimos chars (i-1, j-1)
+                    // y sumamos 1 porque encontramos un nuevo carácter común.
+                } else {
+
+                    dp[i][j] = Math.max(dp[i][j - 1], dp[i - 1][j]);//esto me explico la IA aunque no me quedó claro: si los chars no coinciden
+                    //se calcula por ejemplo max(ABCD, CD)=2, dos chars que coinciden, se usan las cadenas que no están completas
+                    //porque el algotimo aun no termina, entonces como se usan los subproblemas anteriores, se toman las cadenas completas
+                    //ya que los indices representan en que posicion vamos de la cadena, por eso los indices en dp representan cadenas anteriores
+
+                    //La IA me corrige con:
+                    // Si los caracteres NO coinciden:
+                    // dp[i][j] se obtiene del mejor subproblema entre:
+                    //
+                    // 1. dp[i][j-1] → ignorar el último carácter de B
+                    // 2. dp[i-1][j] → ignorar el último carácter de A
+                    //
+                    // Estos representan las LCS anteriores ya calculadas.
+                    // El DP funciona porque cada celda representa la LCS
+                    // de los prefijos A[0..i-1] y B[0..j-1].
+                }
+            }
+
+        }
+        System.out.println("Max subsequence lenght: " + dp[m][n]);
+
+        //valores para probar:
+//        String A = "ABCBDAB";
+//        String B = "BDCABA";
+//
+//        int len = lcsLength(A, B);
+//        System.out.println("Longitud LCS = " + len);
+
+
+    }
+
+    //Abstract: Encontrar la longitud mayor de alguna subsecuencia que se incremente
+    //Ejemplo: 3 1 8 2 5
+    //longitud más larga de la subsecuencia que se incremente: 1->2->5 = 3
+    //Complexity: O(n^2)
+    //Trustable: YES
+    public static int longestIncreasingSubsecuenceLIS(int[] nums) {
+
+        int n = nums.length;
+        int[] dp = new int[n];
+
+        Arrays.fill(dp, 1);//toda subsecuencia de un solo elemento tiene longitud 1
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (nums[j] < nums[i]) {//Si el numero del puntero interior j es menor que el exterior i
+                    dp[i] = Math.max(dp[i], dp[j] + 1);//tomamos el valor mayor entre dp[i] y dp[j]+1
+                    //el +1 es el nuevo nodo o numero agregado a la subsecuencia. Si no lo pones
+                    //siempre sacarías una longitud -1 porque inicialmente dp[i]=1, si encuentras un numero
+                    //nums[j] < nums[i] a ese numero hay que agregarle el nuevo elemento que se halló en j,
+                    //por eso el dp[j]+1.
+                    //en resumen cuenta uno más por cada numero mayor que vaya encontrando desde hacia atrás (j=0)
+                    //hasta adelante (i), y asigna a dp[i] cuantos numeros menores encontró al valor contenido en nums[i], de esa
+                    //forma se garantiza que la subsecuencua sea incremental y que en dp[i] siempre se almacenen
+                    //la cantidad de numeros menores encontrados hacia atrás de i
+                    //dp[i] es acumulativa y siempre guarda cuantas veces hacia atrás encontro un numero menor
+                    //en orden
+                }
+            }
+        }
+        int max = 0;
+        for (int v : dp) {
+            max = Math.max(max, v);//toma el max del arreglo dp final
+        }
+        return max;
+
+    }
+
+    //Abstract: Practica 1 del algorimo anterior, es lo mismo, es completamente correcto quiza´s
+    //con comentarios extras útiles
+    public static int longestIncreasingSubsecuenceLISPractice1(int[] nums){
+
+        int n = nums.length;
+        int[] dp = new int[n];
+        Arrays.fill(dp, 1);//toda subsecuencia de un  solo elemento tiene longitud 1. Este arreglo
+        //gyarda la longitud de la lis mas larga hasta ese punto.
+
+        for(int i=0;i<n;i++){
+            for(int j=0; j<i;j++){
+
+                if(nums[j] < nums[i]){//si hay un numero en i > j, implica que debemos agregar un nodo más
+                    dp[i] = Math.max(dp[i], dp[j]+1);//actualiza dp[i] con la maxima subsecuencia acumulada
+                    //en dp[i] o dp[j] con el nodo extra +1
+                    //el dp[i] en la comparacion contra dp[j]+1, es porque dp[j]+1 no siempre va a tener más
+                    //nodos, dado que el arreglo nums[j] puede ser iterado muchas veces, algun dp[i] anterior
+                    //podría contener una lis mas larga
+                    //Pero es suficiente con que memorices que dp[i] = Math.max(dp[i], dp[j]+1), representa
+                    //que si atras de i o sea j hay un numero más grande, agregas 1 a j lo comparas
+
+                }
+            }
+        }
+
+        //Obten la longitud más larga de la subsecuencia y regresala
+        int max = 0;
+        for(int v : dp){
+            max = Math.max(max, v);
+        }
+        return max;
+
+    }
+
+    //Abstract: El mismo algoritmo que el anterior pero con backtracking para reconstruir la subsecuencia
+    //Complejidad: O(n^2)
+    //Trustable: YES
+    public static List<Integer> longestIncreasingSubsecuenceLISBacktrackingReconstruction(int[] nums) {
+
+        int n = nums.length;
+        int[] dp = new int[n];
+        int[] prev = new int[n];
+
+        Arrays.fill(dp, 1);
+        Arrays.fill(prev, -1);
+
+        int maxLen = 0;
+        int lastIndex = 0;
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (nums[j] < nums[i] && dp[i] > dp[i] + 1) {//the second condition assures us to not take
+                    //a shortest subsequence
+                    dp[i] = dp[j] + 1;//we take the +1 element of the actual number
+                    prev[i] = j;//we save the prev index of the actual route
+                }
+            }
+            if (dp[i] > maxLen) {//we took always the maxLen of the route
+                maxLen = dp[i];
+                lastIndex = i;//and save the last index
+            }
+        }
+        //Backtracking
+        List<Integer> rebuildLIS = new ArrayList<>();
+        while (lastIndex != -1) {//last index = -1 will mean the end of the subsecuence backwards
+            rebuildLIS.add(nums[lastIndex]);//we start from the last index of the maxLen route
+            lastIndex = prev[lastIndex];//we update last index with the prev value for that value and repeats
+            //until we get the route al reves until we get to the root (-1)
+        }
+        Collections.reverse(rebuildLIS);//lo ponemos en orden porque estaba al revés
+        return rebuildLIS;
+    }
+
+    //Abstract: LIS optimized to nlogn. Criptic and highly hard to explain.
+    public static int lenghtOfLISNLogN(int[] nums) {
+
+        int[] tails = new int[nums.length];
+        int size = 0;
+
+        for (int x : nums) {
+
+            int l = 0, r = size;
+            while (l < r) {
+
+                int m = (l + r) / 2;
+                if (tails[m] < x) l = m + 1;
+                else r = m;
+            }
+            tails[l] = x;
+            if (l == size) size++;
+
+        }
+        System.out.println("Size of nlogn LIS: " + size);
+        return size;
+
+    }
+
+
+    //************************* GREEDY (avaro) *************************************************************
+    //Confía (y demuestra) que tomar la mejor decisión local posible en cada paso lleva a la mejor
+    //solución global, y que por supuesto estas decisiones locales no arruinan la solución global
+
+    //Ejemplo: Dar cambio con la menor cantidad de monedas posibles
+    //Tienes monedas de $1, $5, $10 y necesitamos dar cambio de $28.
+
+    //Razonamos. El razonamiento en Greedy siempre es la clave. Ya que, si rzonamos bien tomaremos decisiones
+    //locales correctas, que llevaran a la solución global correcta. En cambio, si razonamos mal sobre las
+    //soluciones locales, llegaremos a una global incorrecta.
+
+    //En este caso, nuestra condición es dar la menor cantidad de monedas posibles.
+    //En este momento, razonamos que si siempre tomamos primero la moneda más grande, llegaremos a dar
+    //la menor cantidad de monedas posibles. (Ya que la moneda más grande evita tomar muchas pequeñas)
+
+    //Así que tomaríamos:
+    //10+10+5+1+1+1=28
+    //entonces, dimos 6 monedas. Ninguna otra combinación nos permite dar menos monedas. Así que las decisiones
+    //locales fueron correctas (criterio de la moneda más grande), por lo tanto llegamos a la solución optima global
+    //por lo tanto, greedy funciona para este caso.
+
+    //**** CUÁNDO NO FUNCIONA
+    //Tenemos monedas de: $1, $3, $4
+    //Cambio a devolver: $6
+
+    //Si seguimos usando el criterio de la moneda más grande, tendríamos:
+    //4+4+1+1=6
+    //habríamos tomado 4 monedas
+    //SIN EMBARGO
+    //3+3=6
+    //habríamos tomado solo 2 monedas. El criterio de la moneda más grande no funciona aqui
+    //ya que hay una combinacion d emondas más pequeñas que permite usar menos monedas
+
+    //AUNQUE:
+    //Si cambiásemos el enfoque, por ejemplo siempre tomar la moneda intermedia, luego la más chica y luego
+    //la más grande, greedy también funcionaria en este ultimo caso ya que las decisiones locales también
+    //llevarían a la solución optima global
+    //Ejemplo:
+    //3+3=6 (dos intermedias, 0 menores, 0 mayores, igual se cumple el criterio de la menor cantidad de monedas
+    //posibles)
+    //BAJO ESTE ENFOQUE; A PESAR DE QUE ES EL MISMO ALGORITMO QUE PARECÍA NO COMPATIBLE CON GREEDY
+    //AHORA GREEDY SÍ FUNCIONA. TO.DO DEPENDE DEL RAZONAMIENTO QUE NOS LLEVARÁ A TOMAR EL CRITERIO CORRECTO O NO
+    //Y DETERMINARÁ SI GREEDY ES APLICABLE.
+
+
+    //Abstract: Algorimo Greedy: cambio mínimo
+    //Ojo: Este solo funciona bajo el criterio de ir tomando la moneda más grande primero
+    //Para el caso, monedas: $1, $5, $10, $25, y cambio $28 funciona perfecto, para otros casos
+    //puede que no
+
+    //QUALIFICATIONS:
+    //Efficacy: 10/10 (only for this specific case)
+    //Time Efficiency:
+    //Space Efficiency:
+    //Complexity:
+    //Made by: Me and AI
+    //Tested: Yes
+    //Trustable: Yes
+    public static List<Integer> greedyCoinChange(int[] coins, int amount) {
+        Arrays.sort(coins);//orden ascendente
+        List<Integer> result = new ArrayList<>();
+
+        for (int i = coins.length - 1; i >= 0; i--) {
+            while (amount >= coins[i]) {//siempre y cuando la moneda en coins[i] quepa en amount
+                amount -= coins[i];//vamos restando la más grande que esta al final (i) porque ordenamos en´
+
+                //orden ascendente. Por eso vamos al revés ya que la más grande está al final.
+                result.add(coins[i]);
+            }
+        }
+        if (amount != 0) {
+            throw new IllegalArgumentException("No se puede dar cambio exacto");
+        }
+        System.out.println("Result: " + result);
+        return result;
+    }
+
+    //******************************************************************************************************
+    //***************************** SEARCHING ALGORITHMS ***********************************************
+
+    //BINARY SEARCH ORDERED ARRAY
+    //ABSTRACT: Búsqueda binaria de un entero en un arreglo.Regresa el indice del target, no el target.
+    //CONDITIONS: Sin funciones de librería (Arrays.sort())
+    //MUST: Estar ordenado para que la busqueda binaria funcione.
+    //COMPLEXITY:
+    //O(log(n)): en cada interación se reduce el espacio de búsqueda a la mitad. Dado que se divide a la mitad:
+    //n/2, n/4, n/(2^k), n/(2^k)=1, n=2^k, k=log(base 2)(n) = O(log(n)). Recuerda que la complejidad
+    //temporal es cuantas veces se ejecuta el algoritmo.
+    //El 1 en esta ecuación exponencial viene de que buscamos una sola solucion básica, no > | < 1, sería
+    //una inecuación. Por la experiencia en la mayoría de casos es uno, ya que siempre buscamos que converja
+    //a una solución.
+    //THETA(log(n)): es muy parecido a el caso O().
+    //OMEGA(1): el primer numero a buscar es el target
+    //SPACE: O(3) = O(1) = O(c), ya que solo se usan 3 punteros. nums[] no cuenta, en calculo de espacio
+    //solo cuenta la memoria que usas dentro del diseño de tu algoritmo, nunca el input, porque el input
+    //puede variar, pero el diseño del algoritmo es el que determina la carga en memoria.
+    //TRUSTABLE: YES
+    //MADE BY: COMBINATED
+    //FINAL QUALIFICATION: 10/10
+    //GRAPHICAL INFO NEEDED: NO (YES!)
+
+    public static int binarySearchOrdered(int[] nums, int target) {
+
+        int left = 0;//start the interval at zero
+        int right = nums.length - 1;//and at the end as limits
+
+        while (left <= right) {//left > right the interval is closed and there are no more elements to look
+
+            //el mid se calcula así, porque hay que incluir la distancia desde left
+            //imagina que tenemos indices: left=4, right=9, y en el arreglo los INDICES 4,5,6,7,8,9
+            //si solo hiciésemos mid = (right - left)/2 = (9-4)/2=2
+            //tendriamos mid=2, ese índice ni siquiera está en el intervalo de indices valido [4,9]
+            //Por eso estaría mal.
+
+            //En cambio, si le sumamos left:
+            //mid = 4 + (9-4)/2 = 6, ese índice si sería el medio inmediato y correcto.
+            int mid = left + (right - left) / 2;
+
+            if (nums[mid] == target) {//Caso base, ya encontramos target
+                System.out.println("Index Found: " + mid);
+                return mid;
+            } else if (nums[mid] < target) left = mid + 1;//si el numero en la mitad es < que el target
+                //es lógico que los anteriores son menores porque está ordenado. Se descarta esa mitad.
+
+            else right = mid - 1;//esta es la misma lógica pero al revés, si el numero a la mitad
+            // es > que el target, la mitad derecha se descarta por estar ordenados.
+
+        }
+        System.out.println("Index Not found.");
+        return -1;
+
+    }
+
+    //Abstract: same algorithm than before but there could be repeated targets, so we want to find the
+    //first occurrence
+    //The strategy is basically the same, but instead of immediately return the result we keep still
+    //moving to the left until reach the first element, and we save the index in the same variable mid
+    //Complexity:
+    //O(logn)
+    //THETA(logn)
+    //OMEGA(logn)//Porque siempre vamos a recorrer to:do el arreglo, ya no es solo encontrarlo a la primera
+    //Space:
+    //O(1)
+    //TRUSTABLE: YES
+    //MADE BY: ME (MOSTLY)
+    //QUALIFICATIONS: 10/10
+    public static int binarySearchOrderedFistOccurrence(int[] nums, int target) {
+
+        int left = 0;
+        int right = nums.length - 1;
+        int result = -1;
+
+        while (left <= right) {
+
+            int mid = left + (right - left) / 2;
+
+            if (nums[mid] == target) {
+                result = mid;//save the result
+                right = mid - 1;//keep moving to left
+            } else if (nums[mid] > target) left = mid - 1;
+            else right = mid - 1;
+
+        }
+
+        return result;
+
+    }
+
+    //Abstract: same algorithm than before, here could be also repeated targets, so we want to find the
+    //LAST occurrence this time
+    //The strategy is basically the same, but instead of immediately return the result we keep still
+    //moving to the right until reach the last element, and we save the index in the same variable mid
+    //Complexity:
+    //O(logn)
+    //THETA(logn)
+    //OMEGA(logn)//Porque siempre vamos a recorrer to:do el arreglo, ya no es solo encontrarlo a la primera
+    //Space:
+    //O(1)
+    //TRUSTABLE: YES
+    //MADE BY: ME (ALL)
+    //QUALIFICATIONS: 10/10
+    public static int binarySearchOrderedLastOccurrence(int[] nums, int target) {
+
+        int left = 0;
+        int right = nums.length - 1;
+        int result = -1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] == target) {
+                result = mid;//Recuerda que regresamos el indice no el target
+                right = mid + 1;
+            } else if (nums[mid] > target) right = mid - 1;//we inverted
+            else left = mid + 1;//this conditionals but is the same
+        }
+        return result;
+    }
+
+    //Abstract: Encuentra el límite más bajo o igual en el arreglo con respecto al target
+    //es decir, si target es x, limite mas bajo es el número c más a la izquierda tal que c>=x
+    //Complexity:
+    //O(log(n))
+    //THETA(log(n))
+    //OMEGA(log(n))
+    //TRUSTABLE: YES
+    //MADE BY: COMBINATED
+    //QUALIFICATIONS: 10/10
+    public static int binarySearchOrderedLowerBound(int[] nums, int target) {
+
+        int left = 0;
+        int right = nums.length;//right es exclusivo
+
+        while (left < right) {//this could be <= but right must be right = nums.length - 1;
+
+            int mid = left + (right - left) / 2;//we divide again and again
+            if (nums[mid] >= target) right = mid;//we discard all the right half if we have a candidate
+            else left = mid + 1;//in some point, left will advance enoght to find the lower bound, and
+            //finish the while
+
+        }
+        return left;//return the lower bound
+
+    }
+
+    //Abstract: Encuentra el límite más alto (solo el más alto inmediato) en el arreglo con respecto al target
+    //es decir, si target es x, limite mas alto es el número c más a la izquierda tal que c>x
+    //Complexity:
+    //O(log(n))
+    //THETA(log(n))
+    //OMEGA(log(n))
+    //TRUSTABLE: YES
+    //MADE BY: COMBINATED
+    //QUALIFICATIONS: 10/10
+    //COMPREHENSION: 9/10
+    //The lower/upper bound algorithms are the same except for the operator in the first if ( >= or > )
+    public static int binarySearchOrderedUpperBound(int[] nums, int target) {
+
+        int left = 0;
+        int right = nums.length;
+
+        while (left < right) {
+
+            int mid = left + (right - left) / 2;
+            if (nums[mid] > target) right = mid; //same but we look strictly for the last number > target
+            else left = mid + 1;//same, we move left to the right, in some point at the worst case
+            //we will have mid exactly at the next position than left, only a interval of two numbers,
+            //we will increase left to one to intercept mid so we have the correct result, then return left again
+
+        }
+        return left;
+
+    }
+
+
+    //*********************************** SORTING ALGORITHMS **********************************************
+
+    //Abstract: Insertion Sort
+    //COMPLEXITY:
+    //T(n) = O(n^2) //Completamente desordenado
+    //T(n) = THETA(n^2) // Caso promedio
+    //T(n) = OMEGA(n) //Arreglo ya ordenado
+    //Espacio:
+    //S(n) = O(1), no usa variables dependientes de n, solo auxiliares, i, j, key.
+
+
+    // Ejemplo:
+    //[3,5,7,2], i=3, key=2, j=2, al tomar key=2 lo dejamos conceptualmente fuera del arreglo, queda
+    //un hueco [3,3,5,7,_]
+    //se va desarrollando:
+    //[3,5,7,7], [3,5,5,7], [3,3,5,7], insertamos key: [2,3,5,7]
+
+    public static void insertionSort(int[] nums) {
+
+        int n = nums.length;
+        for (int i = 1; i < n; i++) {//empezamos desde 1, ya que el primer objeto por definiciój siempre
+            //está ordenado
+
+            int key = nums[i]; //key es el elemento que queremos insertar correctamente. Imaginemos que es el
+            //último, key se guarda para dejar un hueco conceptual que te permitira dulicar valores en *)
+            //No necesariamente es el ultimo, empieza por el 1, ya que i ira aumentando y en el while iremos
+            //ordenando de derecha a izquierda.
+
+            int j = i - 1;//j sería el elemento anterior
+
+            while (j >= 0 && nums[j] > key) {//j no puede salirse por la izquierda y mientras j sea mayor que
+                //la key
+
+                //*)
+                //desplaza el contenido de j a la derecha
+                nums[j + 1] = nums[j];
+                j--;//reduce j, repite en el siguiente bucle y sigue desplazando el contenido de j
+                // a la derecha si es mayor
+                //que key, reduce de nuevo y otra vez bucle
+            }
+            nums[j + 1] = key;//cuando salgas del while, j= -1 y entonces el ultimo numero se inserta en j=0,
+            //o en el punto donde nums[j] <= key
+
+        }
+        System.out.println("Sorted Array: " + Arrays.toString(nums));//Forma correcta de imprimir un array
+
+    }
+
+    //**************** CORRECT ANSWER FOR DFS
+    //Abstract: Depth First Search o Búsqueda en profundidad (dfs) para imprimir todas las subsecuencias
+    //de una string
+    //al ser esta una funcion recursiva que depende de tomar o no tomar el caracter, se genera un arbol
+    //binario
+
+    //EXPLICACIÓN:
+
+    /*
+    Para la cadena "ABC":
+    Subsecuencias (todas):
+
+    ""
+    "A"
+    "B"
+    "C"
+    "AB"
+    "AC"
+    "BC"
+    "ABC"
+
+
+    Regla única:
+
+    se mantiene el orden
+
+    se puede omitir cualquier carácter
+
+    no importa que no sean contiguos
+
+    ->Idea central del algoritmo (la clave)
+
+    Para cada carácter, solo hay dos decisiones posibles:
+
+    Tomarlo
+
+    No tomarlo
+
+    Eso genera un árbol binario.
+
+    ------> Árbol binario en TEXTO (ejemplo "ABC")
+
+    Representación completa:
+
+                                  ""
+                     /                             \
+                   ""                               "A"
+              /           \                    /           \
+            ""             "B"               "A"            "AB"
+         /      \       /        \         /       \       /        \
+       ""       "C"    "B"       "BC"     "A"      "AC"   "AB"      "ABC"
+
+
+    Cada nivel corresponde a un carácter:
+
+    Nivel	Carácter
+    0	A
+    1	B
+    2	C
+
+    En cada nodo:
+
+    izquierda → no tomo
+
+    derecha → tomo
+     */
+
+    //COMPLEXITY:
+    //T(n) = O(n*2^n)
+    //S(n) = O(n)
+    //TRUSTABLE: YES
+    //QUALIFICATIONS: 10/10
+    //TESTED: YES
+
+    //se prueba con: dfs("string", 0, "");
+    public static void dfs(String s, int index, String current) {
+
+        //caso base
+        if (index == s.length()) {//llegas hasta el fondo, el indice alcanzó el final de la cadena.
+            System.out.println("current: " + current);
+            return;
+        }
+        //no tomar el caracter actual. El index más uno es porque en la siguiente llamada de dfs tienes que
+        //avanzar un caracter o nunca avanzarías hacia la siguiente subsecuencia. Current es la
+        //subsecuencia construida actualmente
+        dfs(s, index + 1, current);
+
+        //tomar el caracter actual, avanzas y se lo agregas a current.
+        dfs(s, index + 1, current + s.charAt(index));
+
+    }
+
+    //Abstract: find two numbers in an array that nums that sums target
+    //LEET CODE ALGORITHM
+    //QUALIFICATIONS
+    //EFFICACY: 100%
+    //Complexity=T(n)=O(n^2)
+    //Space = S(n)=O(n^2)
+    //Trustable: Yes
+    public static int[] twoSums(int[] nums, int target) {
+
+        int[] result = new int[2];
+        for (int i = 0; i < nums.length; i++) {
+            int first = nums[i];
+            for (int j = i +  1; j < nums.length; j++) {
+                int second = nums[j];
+                if (first + second == target) {
+                    result[0] = i;
+                    result[1] = j;
+                }
+            }
+        }
+        return result;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
